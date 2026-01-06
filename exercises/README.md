@@ -1,14 +1,14 @@
 
 # Exercises
 
-Utilize these optional exercises to become familiar with GoLang and get upto speed. For Exercise 1-6 we recommend to read and go trough the [Go Tour](https://go.dev/tour/list)
+Utilize these optional exercises to become familiar with GoLang and get up to speed. For Exercises 1-6 we recommend to read and go through the [Go Tour](https://go.dev/tour/list)
 
 <details>
 <summary><h2>Exercise 0: Setting up and running GoLang</h2></summary>
 
 ## Information:
-To initialize a GoLang Project we need to write or initialize the module file for the project (And/or the file).<br>
-This file is normally named `go.mod`, but rather than write this ourselves we can auto generate it by initializing the file or project folder.
+To initialize a GoLang Project we need to write or initialize the module file for the project (and/or the file).<br>
+This file is normally named `go.mod`, but rather than write this ourselves we can auto generate it by initializing the file or project folder using ...
 
 ```go
 go mod init [folder/file]
@@ -16,12 +16,14 @@ go mod init [folder/file]
 
 This will automatically make the GoLang module file.
 
-To then run the file we can use the `run` command, and to build the project we can use the `build` command.
+To actually run the file, we can use the `run` command, and to build the project we can use the `build` command.
 
 ```go
 go run [file/folder]
 go build [file/folder]
 ```
+
+This works both with absolute and relative paths (e.g., `go build .` attempts to build in the current folder).
 
 ## Task:
 Initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
@@ -31,14 +33,14 @@ Initialize the GoLang Module for `exercises` afterwards run the file `exercise-0
 <summary><h2>Exercise 1: Imports and Packages</h2></summary>
 
 ## Information:
-Similar to other languages like Python and C++, GoLang as a multiple packages that can be imported.<br>
-to import packages a single `import "package"` line can be declared at top level, while GoLang accepts multiple import lines, we can collect our imports using parentheses `( )`
+Similar to other languages like Python and C++, GoLang allows for multiple packages to be imported.<br>
+To import packages a single `import "package"` line can be declared at top level. GoLang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
 
-A solid tool to keep in your pocket for the course to find packages to import is the [Go Package Databse](https://pkg.go.dev/)<br>
-(TA Note: Might be beneficial to add this site to your bookmarks/favorites)
+A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Databse](https://pkg.go.dev/)<br>
+(Hint: Might be beneficial to add this site to your bookmarks/favorites!)
 
 ## Task:
-Import a format package to replace the `A` in the code of `exercise-2.go` so we are allowed to print formated strings.
+Import a format package to replace the `A` in the code of `exercise-2.go` so we are allowed to print formatted strings.
 The TA's favorite number is $\Pi$, and everytime you run the code they get a random number of problems.
 Can you find a package or multiple to import which can print the values of Pi and generate random numbers?
 
@@ -49,14 +51,14 @@ Challenge: Attempt to import packages so you can avoid deep sequential function 
 <summary><h2>Exercise 2: Functions</h2></summary>
 
 ## Information:
-In GoLang a function is defined unsing `func` as you should have seen in the previous exercises, and similarly to other programming languages requires the return type of the return data to be explicitly stated.
+In GoLang a function is defined unsing `func` as you should have seen in the previous exercises. Similar to other programming languages, it requires the return type of the return data to be explicitly stated.
 
-(Take note of the comments, See that if multiple parameters are of the same datatype we only need to define the datatype once, attempt to find out how to do this.)
+(Take note of the comments. You will see that if multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
 
 
 ## Task:
 Write out the `swap` and `div` functions to swap the order of the input parameters and one function to divide the numbers.
-we want the numbers to be decimals. (Look a head at the Types exercise's information for some help on that.) <br>
+We want the numbers to be decimals. (Look a head at the Types exercise's information for some help on that.) <br>
 </details>
 
 <details>
@@ -64,13 +66,13 @@ we want the numbers to be decimals. (Look a head at the Types exercise's informa
 
 ## Information:
 GoLang, again similarly to other languages, has a `return` operand.<br>
-This operand is in most cases used primarily within functions (If not exclusively).
+This operand is in most cases used primarily within functions (if not exclusively).
 
 To utilize the `return` operand within a function, firstly the function needs to be defined with a return type: 
 
 ```go
 func f(a int) int {
-	//function does something to a
+    //function does something to a
     return a
 }
 ````
@@ -93,7 +95,7 @@ return function(params)
 
 ## Task:
 Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation to two numbers and return them.
-The `ret` function should explicitly state what it returns `return x`, while the `nakedRet` function should not explicitly state what it returns (just a `return` without anything else, see what happens) 
+The `ret` function should explicitly state what it returns `return x`, while the `nakedRet` function should not explicitly state what it returns (Try to just use a `return` without anything else and see what happens) 
 </details>
 
 <details>
@@ -101,7 +103,7 @@ The `ret` function should explicitly state what it returns `return x`, while the
 
 ## Information:
 
-GoLang's basic types are
+GoLang's basic types are:
 ```go
 bool
 
@@ -137,8 +139,8 @@ The zero value is:
 - "" (the empty string) for strings.
 
 Inside a function, the `:=` short assignment statement can be used in place of a var declaration with implicit type.<br>
-Outside a function, every statement begins with a keyword (`var`, `func`, and so on) and so the `:=` construct is not available.<br>
-(TA Note: Remember the `:=` operand! when you start assignments and work on them, knowing about the short form variable declaration will be extremely helpful)
+Outside a function, every statement begins with a keyword (`var`, `func`, and so on), so the `:=` construct is not available.<br>
+(TA Note: Remember the `:=` operand! when you start assignments and work on them, knowing about the short form variable declaration will be extremely helpful!)
 
 Constants are declared like variables, but with the `const` keyword.<br>
 Constants can be character, string, boolean, or numeric values.<br>
@@ -149,7 +151,7 @@ Declare a single variable, a list of variables and a `const` on the package leve
 
 The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed `global` variable.<br>
 
-See what happens if the declared type in the function and the initialized type or defined type of your variables mismatch, you could also attempt to assign a variable value to the `const`
+See what happens if the declared type in the function and the initialized type or defined type of your variables mismatch, you could also attempt to assign a variable value to the `const`.
 
 </details>
 
@@ -159,12 +161,12 @@ See what happens if the declared type in the function and the initialized type o
 ## Information:
 When declaring a variable without specifying an explicit type (either by using the := syntax or var = expression syntax), the variable's type is inferred from the value on the right hand side.
 
-When the right hand side of the declaration is typed, the new variable is of that same type:
+When the right-hand side of the declaration is typed, the new variable is of that same type:
 ```go
 var i int
 j := i // j is an int
 ```
-But when the right hand side contains an untyped numeric constant, the new variable may be an int, float64, or complex128 depending on the precision of the constant:
+But when the right-hand side contains an untyped numeric constant, the new variable may be an int, float64, or complex128 depending on the precision of the constant:
 ```go
 i := 42           // int
 f := 3.142        // float64
@@ -184,12 +186,12 @@ We want to get the hypotenuse from `x` and `y` as such we need to import a mathe
 However the square root function might require the input to be of a certain datatype, GoLang also requires datatypes to be the same datatype to do operations with them.<br>
 Therefor you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
 
-But we want the final output to be in integers and the output from the square root function might not provide it's return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
+But we want the final output to be in integers and the output from the square root function might not provide its return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
 
 In the code we have also declared a variable for you: `s` we want you to convert `y` into a string to store in this variable. <br>
-(Once converted to a string, attempt to write your own code to convert it back to an `int` using the `T(v)` conversion, see what happens, reflect over what happened and why)
+(Once converted to a string, attempt to write your own code to convert it back to an `int` using the `T(v)` conversion. See what happens and reflect over what happened and why.)
 
-*we also want to print formatted strings to debug our conversions and type inferences, as such you are also required to import a format package, like in Exercise 2. <br>
+*We also want to print formatted strings to debug our conversions and type inferences, as such you are also required to import a format package, like in Exercise 2. <br>
 </details>
 
 <details>
@@ -226,7 +228,7 @@ A `switch` statement is a shorter way to write a sequence of `if` - `else` state
 
 GoLang's `switch` is like the one in other languages, except that GoLang only runs the selected case, not all the cases that follow. i.e, the `break` statement that is needed at the end of each case in other languages is provided automatically in GoLang. Another important difference is that GoLang's `switch` cases need not be constants, and the values involved need not be integers.
 
-`Switch` cases evaluate cases from top to bottom, stopping when a case succeeds.
+`switch` cases evaluate cases from top to bottom, stopping when a case succeeds.
 
 (For example,
 ```go
@@ -251,8 +253,8 @@ default:
     fmt.Println("Good evening.")
 }
 ```
-Note: If a `switch` statement should fallback if none of the `case` evaluate `true` i.e for debugging a `default` case is required, if not the program will continue without running any cases.<br>
-(TA Note: GoLang or your IDE's might complain if you write a `switch` without a `default` case)
+Note: If a `switch` statement should fallback if none of the `case` evaluate `true` (e.g., for debugging), a `default` case is required. If not, the program will continue without matching any cases.<br>
+(TA Note: GoLang or your IDE's might complain if you write a `switch` without a `default` case.)
 
 A `defer` statement defers the execution of a function until the surrounding function returns.
 
@@ -260,7 +262,7 @@ The deferred call's arguments are evaluated immediately, but the function call i
 
 Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
 
-I.e The following program will print `counting` then `done` before counting down from 9 to 0:
+For instance, the following program will print `counting` then `done` before counting down from 9 to 0:
 ```go
 func main() {
 	fmt.Println("counting")
@@ -275,7 +277,7 @@ func main() {
 
 ## Task:
 Use the `exercise-6.go` file to write your own file that combines `for`, `if`, `else`, `switch` (with `default`) and `defer`. <br>
-The program does not need to do anything important or fancy, you can do random counting or number operations, just attempt to combine the different statements.
+The program does not need to do anything important or fancy. You can just do random counting or number operations; just attempt to combine the different statements.
 
 Get familiar with how to use them and how they work.
 </details>
