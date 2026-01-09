@@ -16,7 +16,11 @@ go mod init [folder/file]
 
 This will automatically make the GoLang module file.
 
-To actually run the file, we can use the `run` command, and to build the project we can use the `build` command.
+This is a modification file that contains information like the name of the module, the golang version and dependencies.
+This file is not actually meant to be run. To make an executable, we first need a .go file containing go source code.
+
+To actually run the .go file, we can use the `run` command. This command compiles the project into a temporary binary and executes it. This binary is automatically deleted after the process stops.
+If we wish to build the project, we can use the `build` command, this command compiles the project into a permanent binary.
 
 ```go
 go run [file/folder]
@@ -26,7 +30,7 @@ go build [file/folder]
 This works both with absolute and relative paths (e.g., `go build .` attempts to build in the current folder).
 
 ## Task:
-Initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
+In the `exercises` folder, initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
 </details>
 
 <details>
