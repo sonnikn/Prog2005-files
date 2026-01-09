@@ -44,9 +44,9 @@ A good 'go to' tool to keep in mind for the course to find packages is the [Go P
 (Hint: Might be beneficial to add this site to your bookmarks/favorites!)
 
 ## Task:
-Import a format package to replace the `A` in the code of `exercise-1.go` so we are allowed to print formatted strings.
-The TA's favorite number is $\Pi$, and everytime you run the code they get a random number of problems.
-Can you find a package or multiple to import which can print the values of Pi and generate random numbers?
+Import a format package to replace the `A` in the code of `exercise-1.go`, that will allow us to print formatted strings.
+The TA's favorite number is `π`, and everytime you run the code they get a random number of problems.
+Can you find one or more packages to import that is able to print the values of Pi and generate random numbers?
 
 Challenge: Attempt to import packages so you can avoid deep sequential function calls i.e x.y.z() keep it at a x.y()
 </details>
