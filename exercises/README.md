@@ -131,6 +131,8 @@ The `int`, `uint`, and `uintptr` types are usually 32 bits wide on 32-bit system
 
 The `var` statement declares one or more variables, the type is last.<br>
 A `var` statement can be at package or function level, package level is typically referred to as a global level in other languages.
+Unlike traditional global level variables, package level variables need to be exported out of the package explicitly.
+This is done by capitalizing the name of the variable (`var Export_this` vs `var dont_export_this`).
 
 A `var` declaration can include initializers, one per variable.<br>
 If an initializer is present, the type can be omitted; the variable will take the type of the initializer.
@@ -188,12 +190,12 @@ u := int(f)
 Short declare two variables `x1` and `y` they should be different datatypes: `int` and `float` or `complex`. <br>
 We want to get the hypotenuse from `x` and `y` as such we need to import a mathematical package that can do square root.<br>
 However the square root function might require the input to be of a certain datatype, GoLang also requires datatypes to be the same datatype to do operations with them.<br>
-Therefor you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
+Therefore you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
 
 But we want the final output to be in integers and the output from the square root function might not provide its return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
 
 In the code we have also declared a variable for you: `s` we want you to convert `y` into a string to store in this variable. <br>
-(Once converted to a string, attempt to write your own code to convert it back to an `int` using the `T(v)` conversion. See what happens and reflect over what happened and why.)
+(Once converted to a string, attempt to write your own code to convert it to an `int` using the `T(v)` conversion. See what happens and reflect over what happened and why.)
 
 *We also want to print formatted strings to debug our conversions and type inferences, as such you are also required to import a format package, like in Exercise 2. <br>
 </details>
