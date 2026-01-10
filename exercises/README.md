@@ -69,10 +69,10 @@ What is the best way to print the result?<br>
 <summary><h2>Exercise 3: Returns</h2></summary>
 
 ## Information:
-GoLang, again similarly to other languages, has a `return` operand.<br>
+GoLang has a `return` operand.<br>
 This operand is in most cases used primarily within functions (if not exclusively).
 
-To utilize the `return` operand within a function, firstly the function needs to be defined with a return type: 
+To utilize the `return` operand within a function, the function first needs to be defined with a return type: 
 
 ```go
 func f(a int) int {
@@ -98,8 +98,8 @@ return function(params)
 )
 
 ## Task:
-Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation to two numbers and return them.
-The `ret` function should explicitly state what it returns `return x`, while the `nakedRet` function should not explicitly state what it returns (Try to just use a `return` without anything else and see what happens) 
+Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation on two numbers and return them. Both functions should return a value.
+The `ret` function should explicitly state what it returns `return x` with a return statement, while the `nakedRet` function should not explicitly state what it returns with a return statement.(Try to just use a `return` without anything else and see what happens) 
 </details>
 
 <details>
