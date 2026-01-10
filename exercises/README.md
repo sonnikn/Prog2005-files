@@ -129,8 +129,8 @@ The above example shows variables of several types.<br>
 The `int`, `uint`, and `uintptr` types are usually 32 bits wide on 32-bit systems and 64 bits wide on 64-bit systems.<br>
 **When you need an integer value you should use `int`!** unless you have a **specific** reason to use a sized or unsigned integer type.
 
-The `var` statement declares a list of variables, the type is last.<br>
-A `var` statement can be at package or function level.
+The `var` statement declares one or more variables, the type is last.<br>
+A `var` statement can be at package or function level, package level is typically referred to as a global level in other languages.
 
 A `var` declaration can include initializers, one per variable.<br>
 If an initializer is present, the type can be omitted; the variable will take the type of the initializer.
@@ -151,11 +151,11 @@ Constants can be character, string, boolean, or numeric values.<br>
 Constants cannot be declared using the := syntax.<br>
 
 ## Task:
-Declare a single variable, a list of variables and a `const` on the package level, with and without initialization. In the `assign` function declare a variable using the short hand operation.<br>
+Declare a single variable, several variables in one statment and a `const` on the package level, with and without initialization. In the `assign` function declare a variable using the short hand operation.<br>
 
-The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed `global` variable.<br>
+The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed package level variable.<br>
 
-See what happens if the declared type in the function and the initialized type or defined type of your variables mismatch, you could also attempt to assign a variable value to the `const`.
+See what happens if the declared type in the function and the initialized type or defined type of your package level variables mismatch, you could also attempt to assign a variable value to the `const`.
 
 </details>
 
