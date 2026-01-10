@@ -46,7 +46,7 @@ A good 'go to' tool to keep in mind for the course to find packages is the [Go P
 ## Task:
 Import a format package to replace the `A` in the code of `exercise-1.go`, that will allow us to print formatted strings.
 The TA's favorite number is `π`, and everytime you run the code they get a random number of problems.
-Can you find one or more packages to import that is able to print the values of Pi and generate random numbers?
+Can you find one or more packages to import that are able to print the values of Pi and generate random numbers?
 
 Challenge: Attempt to import packages so you can avoid deep sequential function calls i.e x.y.z() keep it at a x.y()
 </details>
@@ -55,14 +55,14 @@ Challenge: Attempt to import packages so you can avoid deep sequential function 
 <summary><h2>Exercise 2: Functions</h2></summary>
 
 ## Information:
-In GoLang a function is defined unsing `func` as you should have seen in the previous exercises. Similar to other programming languages, it requires the return type of the return data to be explicitly stated.
+In GoLang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
 
-(Take note of the comments. You will see that if multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
-
+(Take note of the comments. If multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
 
 ## Task:
-Write out the `swap` and `div` functions to swap the order of the input parameters and one function to divide the numbers.
-We want the numbers to be decimals. (Look a head at the Types exercise's information for some help on that.) <br>
+Write out the `swap` and `div` functions: one to reverse the order of the input parameters and one to divide the numbers.
+We want the numbers to be decimals. (Take a look at the exercise 4's information for a tip on how to achieve this.)
+What is the best way to print the result?<br>
 </details>
 
 <details>
