@@ -16,7 +16,11 @@ go mod init [folder/file]
 
 This will automatically make the GoLang module file.
 
-To actually run the file, we can use the `run` command, and to build the project we can use the `build` command.
+This is a modification file that contains information like the name of the module, the golang version and dependencies.
+This file is not actually meant to be run. To make an executable, we first need a .go file containing go source code.
+
+To actually run the .go file, we can use the `run` command. This command compiles the project into a temporary binary and executes it. This binary is automatically deleted after the process stops.
+If we wish to build the project, we can use the `build` command, this command compiles the project into a permanent binary.
 
 ```go
 go run [file/folder]
@@ -26,7 +30,7 @@ go build [file/folder]
 This works both with absolute and relative paths (e.g., `go build .` attempts to build in the current folder).
 
 ## Task:
-Initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
+In the `exercises` folder, initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
 </details>
 
 <details>
@@ -40,9 +44,9 @@ A good 'go to' tool to keep in mind for the course to find packages is the [Go P
 (Hint: Might be beneficial to add this site to your bookmarks/favorites!)
 
 ## Task:
-Import a format package to replace the `A` in the code of `exercise-1.go` so we are allowed to print formatted strings.
-The TA's favorite number is $\Pi$, and everytime you run the code they get a random number of problems.
-Can you find a package or multiple to import which can print the values of Pi and generate random numbers?
+Import a format package to replace the `A` in the code of `exercise-1.go`, that will allow us to print formatted strings.
+The TA's favorite number is `π`, and everytime you run the code they get a random number of problems.
+Can you find one or more packages to import that are able to print the values of Pi and generate random numbers?
 
 Challenge: Attempt to import packages so you can avoid deep sequential function calls i.e x.y.z() keep it at a x.y()
 </details>
@@ -51,24 +55,24 @@ Challenge: Attempt to import packages so you can avoid deep sequential function 
 <summary><h2>Exercise 2: Functions</h2></summary>
 
 ## Information:
-In GoLang a function is defined unsing `func` as you should have seen in the previous exercises. Similar to other programming languages, it requires the return type of the return data to be explicitly stated.
+In GoLang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
 
-(Take note of the comments. You will see that if multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
-
+(Take note of the comments. If multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
 
 ## Task:
-Write out the `swap` and `div` functions to swap the order of the input parameters and one function to divide the numbers.
-We want the numbers to be decimals. (Look a head at the Types exercise's information for some help on that.) <br>
+Write out the `swap` and `div` functions: one to reverse the order of the input parameters and one to divide the numbers.
+We want the numbers to be decimals. (Take a look at the exercise 4's information for a tip on how to achieve this.)
+What is the best way to print the result?<br>
 </details>
 
 <details>
 <summary><h2>Exercise 3: Returns</h2></summary>
 
 ## Information:
-GoLang, again similarly to other languages, has a `return` operand.<br>
+GoLang has a `return` operand.<br>
 This operand is in most cases used primarily within functions (if not exclusively).
 
-To utilize the `return` operand within a function, firstly the function needs to be defined with a return type: 
+To utilize the `return` operand within a function, the function first needs to be defined with a return type: 
 
 ```go
 func f(a int) int {
@@ -94,8 +98,8 @@ return function(params)
 )
 
 ## Task:
-Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation to two numbers and return them.
-The `ret` function should explicitly state what it returns `return x`, while the `nakedRet` function should not explicitly state what it returns (Try to just use a `return` without anything else and see what happens) 
+Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation on two numbers and return them. Both functions should return a value.
+The `ret` function should explicitly state what it returns `return x` with a return statement, while the `nakedRet` function should not explicitly state what it returns with a return statement.(Try to just use a `return` without anything else and see what happens) 
 </details>
 
 <details>
@@ -125,8 +129,10 @@ The above example shows variables of several types.<br>
 The `int`, `uint`, and `uintptr` types are usually 32 bits wide on 32-bit systems and 64 bits wide on 64-bit systems.<br>
 **When you need an integer value you should use `int`!** unless you have a **specific** reason to use a sized or unsigned integer type.
 
-The `var` statement declares a list of variables, the type is last.<br>
-A `var` statement can be at package or function level.
+The `var` statement declares one or more variables, the type is last.<br>
+A `var` statement can be at package or function level, package level is typically referred to as a global level in other languages.
+Unlike traditional global level variables, package level variables need to be exported out of the package explicitly.
+This is done by capitalizing the name of the variable (`var Export_this` vs `var dont_export_this`).
 
 A `var` declaration can include initializers, one per variable.<br>
 If an initializer is present, the type can be omitted; the variable will take the type of the initializer.
@@ -147,11 +153,11 @@ Constants can be character, string, boolean, or numeric values.<br>
 Constants cannot be declared using the := syntax.<br>
 
 ## Task:
-Declare a single variable, a list of variables and a `const` on the package level, with and without initialization. In the `assign` function declare a variable using the short hand operation.<br>
+Declare a single variable, several variables in one statment and a `const` on the package level, with and without initialization. In the `assign` function declare a variable using the short hand operation.<br>
 
-The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed `global` variable.<br>
+The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed package level variable.<br>
 
-See what happens if the declared type in the function and the initialized type or defined type of your variables mismatch, you could also attempt to assign a variable value to the `const`.
+See what happens if the declared type in the function and the initialized type or defined type of your package level variables mismatch, you could also attempt to assign a variable value to the `const`.
 
 </details>
 
@@ -184,12 +190,12 @@ u := int(f)
 Short declare two variables `x1` and `y` they should be different datatypes: `int` and `float` or `complex`. <br>
 We want to get the hypotenuse from `x` and `y` as such we need to import a mathematical package that can do square root.<br>
 However the square root function might require the input to be of a certain datatype, GoLang also requires datatypes to be the same datatype to do operations with them.<br>
-Therefor you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
+Therefore you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
 
 But we want the final output to be in integers and the output from the square root function might not provide its return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
 
 In the code we have also declared a variable for you: `s` we want you to convert `y` into a string to store in this variable. <br>
-(Once converted to a string, attempt to write your own code to convert it back to an `int` using the `T(v)` conversion. See what happens and reflect over what happened and why.)
+(Once converted to a string, attempt to write your own code to convert it to an `int` using the `T(v)` conversion. See what happens and reflect over what happened and why.)
 
 *We also want to print formatted strings to debug our conversions and type inferences, as such you are also required to import a format package, like in Exercise 2. <br>
 </details>
@@ -207,6 +213,7 @@ The basic `for` loop has three components separated by semicolons:
 the init statement: executed before the first iteration
 the condition expression: evaluated before every iteration
 the post statement: executed at the end of every iteration
+
 The init statement will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
 
 The loop will stop iterating once the boolean condition evaluates to `false`. <br>
@@ -216,7 +223,7 @@ If you omit the loop condition it loops forever, so an infinite loop is compactl
 
 Note: Unlike other languages like C, Java, or JavaScript there are no parentheses surrounding the three components of the for statement and the braces `{ }` are always required.
 
-GoLang's `if` statements are like its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
+GoLang's `if` statements are similar to its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
 
 Like `for`, the `if` statement can start with a short statement to execute before the condition.
 
