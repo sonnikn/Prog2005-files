@@ -1,7 +1,7 @@
 
 # Exercises
 
-Utilize these optional exercises to become familiar with GoLang and get upto speed. For Exercise 1-6 we recommend to read and go trough the [Go Tour](https://go.dev/tour/list)
+Utilize these optional exercises to become familiar with GoLang and get upto speed. For Exercise 1-9 we recommend to read and go trough the [Go Tour](https://go.dev/tour/list)
 
 <details>
 <summary><h2>Exercise 0: Setting up and running GoLang</h2></summary>
@@ -279,3 +279,526 @@ The program does not need to do anything important or fancy, you can do random c
 
 Get familiar with how to use them and how they work.
 </details>
+
+<details>
+<summary><h2>Exercise 7: Robust Structure and Refactor</h2></summary>
+
+## Information:
+GoLang does not have hard requirements for project structures,
+but going forward the exercises should follow the suggested project structure at [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+
+We strongly recommend that for a robust project structure that you follow a project structure, below are some excerpts from the git above.
+We advise you read the full git in your own time.
+
+## GoLang Directories:
+
+### `/cmd`
+
+Main applications for this project.
+
+The directory name for each application should match the name of the executable you want to have (e.g., `/cmd/myapp`).
+
+Don't put a lot of code in the application directory. If you think the code can be imported and used in other projects, then it should live in the `/pkg` directory. If the code is not reusable or if you don't want others to reuse it, put that code in the `/internal` directory. You'll be surprised what others will do, so be explicit about your intentions!
+
+It's common to have a small `main` function that imports and invokes the code from the `/internal` and `/pkg` directories and nothing else.
+
+### `/internal`
+
+Private application and library code.
+This is the code you don't want others importing in their applications or libraries.
+Note that this layout pattern is enforced by the Go compiler itself.
+
+Note that you are not limited to the top level `internal` directory.
+You can have more than one `internal` directory at any level of your project tree.
+
+You can optionally add a bit of extra structure to your internal packages
+to separate your shared and non-shared internal code.
+It's not required (especially for smaller projects),
+but it's nice to have visual clues showing the intended package use.
+Your actual application code can go in the `/internal/app` directory
+(e.g., `/internal/app/myapp`) and the code shared by those apps in the `/internal/pkg` directory
+(e.g., `/internal/pkg/myprivlib`).
+
+You use internal directories to make packages private.
+If you put a package inside an internal directory,
+then other packages can’t import it unless they share a common ancestor.
+And it’s the only directory named in Go’s documentation and has special compiler treatment.
+
+### `/pkg`
+
+Library code that's ok to use by external applications (e.g., `/pkg/mypubliclib`).
+Other projects will import these libraries expecting them to work, so think twice before you put something here :-)
+Note that the `internal` directory is a better way
+to ensure your private packages are not importable because it's enforced by Go.
+The `/pkg` directory is still a good way to explicitly communicate
+that the code in that directory is safe for use by others.
+
+It's also a way to group Go code in one place when your root directory contains lots of non-Go components and directories making it easier to run various Go tools.
+It's ok not to use it if your app project is really small and where an extra level of nesting doesn't add much value (unless you really want to :-)). Think about it when it's getting big enough and your root directory gets pretty busy (especially if you have a lot of non-Go app components).
+
+The `pkg` directory origins: The old Go source code used to use `pkg` for its packages and then various Go projects in the community started copying the pattern.
+
+## Service Application Directories
+
+### `/api`
+
+OpenAPI/Swagger specs, JSON schema files, protocol definition files, etc.
+
+## Web Application Directories
+
+### `/web`
+
+Web application specific components: static web assets, server side templates, etc.
+
+## Common Application Directories
+
+### `/configs`
+
+Configuration file templates or default configs.
+
+Put your `confd` or `consul-template` template files here.
+
+### `/build`
+
+Packaging and Continuous Integration.
+
+Put your cloud (AMI), container (Docker),
+OS (deb, rpm, pkg) package configurations and scripts in the `/build/package` directory.
+
+Put your CI configurations and scripts in the `/build/ci` directory.
+Note that some of the CI tools are very picky about the location of their config files.
+Try putting the config files in the `/build/ci` directory linking them to the location where the CI tools expect them
+(when possible).
+
+### `/test`
+
+Additional external test apps and test data. Feel free to structure the `/test` directory anyway you want. For bigger projects it makes sense to have a data subdirectory. For example, you can have `/test/data` or `/test/testdata` if you need Go to ignore what's in that directory. Note that Go will also ignore directories or files that begin with "." or "_", so you have more flexibility in terms of how you name your test data directory.
+
+## Other Directories
+
+### `/docs`
+
+Design and user documents (in addition to your godoc generated documentation).
+
+### `/assets`
+
+Other assets to go along with your repository (images, logos, etc).
+
+## Directories You Shouldn't Have!
+
+### `/src`
+
+Some Go projects do have a `src` folder, but it usually happens when the devs came from the Java world where it's a common pattern. If you can help yourself try not to adopt this Java pattern. You really don't want your Go code or Go projects to look like Java :-)
+
+## Example Project Structure:
+
+![Example of a GoLang Project Structure](./assets/img.png)
+
+## Task:
+Your task for this exercise is
+to refactor your local exercises project into a structured project structure as detailed below:
+
+```
+.
+├───exercises
+│   ├───cmd
+│   │   └───exercises
+│   │       └───app.go
+│   ├───internal
+│   │   ├───util
+│   │   │   ├───struct
+│   │   │   └───const
+│   │   └───func
+│   │       ├───exercises-0.go
+│   │       ├───exercises-1.go
+│   │       ├───exercises-2.go
+│   │       ├───exercises-3.go
+│   │       ├───exercises-4.go
+│   │       ├───exercises-5.go
+│   │       └───exercises-6.go
+│   ├───assests
+│   │   ├───img.png
+│   │   └───img_1.png
+│   └───README.md
+├───go.mod
+├───.gitignore
+└───README.md
+```
+Once you've refactored the project structure a few changes needs to be done to the exercises:
+
+- The declared packages in the exercises needs to be changed from `main` we recommend `function` or `_func`.
+Since `func` is a keyword in GoLang we prepend a `_` to not cause errors.
+- Rename all the `main` functions for all the `exercise-X.go`files to `ExerciseX` (Note: To make a function in a package public, the function needs to start with a capital letter)
+- Make sure the `app.go` package is `main`.
+- Import the internal func package `import "exercises/exercises/internal/func"`
+- Make a single `main` function in the `app.go` file and call the different exercise functions: `_func.ExerciseX()`
+
+</details>
+
+<details>
+<summary><h2>Exercise 8: More Types - Pointers, Arrays, Slices, Maps</h2></summary>
+
+## Information:
+
+### Pointers:
+
+Similarly to `C`, Go has pointers. A pointer holds the memory address of a value.
+
+The type `*T` is a pointer to a `T` value.
+Its zero value is `nil`.
+```go
+var p *int
+```
+The `&` operator generates a pointer to its operand.
+```go
+i := 42
+p = &i
+```
+The `*` operator denotes the pointer's underlying value.
+```go
+fmt.Println(*p) // read i through the pointer p
+*p = 21         // set i through the pointer p
+```
+This is known as "dereferencing" or "indirecting".
+
+Unlike `C`, Go has no pointer arithmetic.
+
+Struct fields can be accessed through a struct pointer.
+
+To access the field `X` of a struct when we have the struct pointer `p` we could write `(*p).X`.
+However, that notation is cumbersome, so the language permits us instead to write just `p.X`,
+without the explicit dereference.
+
+(More on Structs in Exercise 9)
+
+The utility of pointers, like in `C` is that when you provide a function with a parameter what is used is a clone of that parameter.
+So the `local` variable in the function does not affect the `package` variable. (Anyone that has done exercise 4, might have encountered this)
+
+So to "edit"
+an object from outside a function within a function without needing to return it and assign the new value to the object,
+we simply point to it.
+
+i.e. instead of:
+```go
+var s string
+
+func helloWorld() string {
+	hello := "Hello World!"
+	return hello
+}
+
+func main()  {
+	s = helloWorld()
+    fmt.Println(s)
+}
+```
+We do:
+```go
+var s string
+
+func helloWorld(s *string) {
+	hello := "Hello World!"
+	*s = hello
+}
+
+func main()  {
+	helloWorld(&s)
+    fmt.Println(s)
+}
+```
+Note: the function needs the parameter to be defined as a pointer to the parameters value,
+and when we call the function we send the pointer for the variable using `&`.<br>
+Secondly, in the function when we update the variable value, we also need to point to the value with `*`.
+
+### Arrays:
+
+The type `[n]T` is an array of `n` values of type `T`.
+
+The expression
+```go
+var a [10]int
+```
+declares a variable `a` as an array of ten integers.
+
+An array's length is part of its type, so arrays cannot be resized. This seems limiting, but don't worry; Go provides a convenient way of working with arrays.
+
+### Slices:
+
+An array has a fixed size.
+A slice, on the other hand, is a dynamically-sized, flexible view into the elements of an array.
+In practice, slices are much more common than arrays.
+
+The type `[]T` is a slice with elements of type `T`.
+
+A slice is formed by specifying two indices, a low and high bound, separated by a colon:
+```go
+a[low : high]
+```
+This selects a half-open range which includes the first element, but excludes the last one.
+
+The following expression creates a slice which includes elements 1 through 3 of a:
+```go
+a[1:4]
+```
+A slice does not store any data, it just describes a section of an underlying array.
+
+Changing the elements of a slice modifies the corresponding elements of its underlying array.
+
+Other slices that share the same underlying array will see those changes.
+
+A slice literal is like an array literal without the length.
+
+This is an array literal:
+```go
+[3]bool{true, true, false}
+```
+And this creates the same array as above, then builds a slice that references it:
+```go
+[]bool{true, true, false}
+```
+When slicing, you may omit the high or low bounds to use their defaults instead.
+
+The default is zero for the low bound and the length of the slice for the high bound.
+
+For the array
+```go
+var a [10]int
+```
+these slice expressions are equivalent:
+```go
+a[0:10]
+a[:10]
+a[0:]
+a[:]
+```
+A slice has both a length and a capacity.
+
+The length of a slice is the number of elements it contains.
+
+The capacity of a slice is the number of elements in the underlying array, counting from the first element in the slice.
+
+The length and capacity of a slice `s` can be obtained using the expressions `len(s)` and `cap(s)`.
+
+You can extend a slice's length by re-slicing it, provided it has sufficient capacity.
+
+The zero value of a slice is `nil`.
+
+A nil slice has a length and capacity of 0 and has no underlying array.
+
+Slices can be created with the built-in make function; this is how you create dynamically-sized arrays.
+
+The make function allocates a zeroed array and returns a slice that refers to that array:
+```go
+a := make([]int, 5)  // len(a)=5
+```
+To specify a capacity, pass a third argument to make:
+```go
+b := make([]int, 0, 5) // len(b)=0, cap(b)=5
+
+b = b[:cap(b)] // len(b)=5, cap(b)=5
+b = b[1:]      // len(b)=4, cap(b)=4
+```
+Slices can contain any type, including other slices.
+
+It is common to append new elements to a slice, and so Go provides a built-in `append` function.
+```go
+func append(s []T, vs ...T) []T
+```
+The first parameter `s` of `append` is a slice of type `T`, and the rest are `T` values to append to the slice.
+
+The resulting value of `append` is a slice containing all the elements of the original slice plus the provided values.
+
+If the backing array of `s` is too small to fit all the given values a bigger array will be allocated.
+The returned slice will point to the newly allocated array.
+
+### Range:
+
+The range form of the `for` loop iterates over a slice or map. (Map information below)
+
+When ranging over a slice, two values are returned for each iteration. The first is the index, and the second is a copy of the element at that index.
+
+Like in Python, you can skip the index or value by assigning to `_`.
+
+(Note: This can be done to other return values or variables to ignore the return value, you might encounter code examples where instead of doing error handling they suppress the error with `_`.<br> We do *NOT* want to see you doing this!)
+
+```go
+for i, _ := range pow
+for _, value := range pow
+```
+If you only want the index, you can omit the second variable.
+```go
+for i := range pow
+```
+### Maps:
+
+A map maps keys to values.
+
+The zero value of a map is `nil`. A `nil` map has no keys, nor can keys be added.
+
+The `make` function returns a map of the given type, initialized and ready for use.
+```go
+var m := make(map[string]int)
+```
+
+Map literals are like struct literals, but the keys are required.<br>
+(See Exercise 9 for information on Structs)
+```go
+var m = map[string]int{
+    "One": 1,
+    "Two": 2,
+    "Three": 3,
+}
+```
+If the top-level type is just a type name, you can omit it from the elements of the literal.<br>
+(See Exercise 9 for information on Structs, for a more detailed example)
+
+Insert or update an element in map m:
+```go
+m[key] = elem
+```
+Retrieve an element:
+```go
+elem = m[key]
+```
+Delete an element:
+```go
+delete(m, key)
+```
+Test that a key is present with a two-value assignment:
+```go
+elem, ok = m[key]
+```
+If `key` is in `m`, `ok` is `true`. If not, `ok` is `false`.
+
+If `key` is not in the map, then `elem` is the zero value for the map's element type.
+
+Note: If `elem` or `ok` have not yet been declared you could use a short declaration form:
+```go
+elem, ok := m[key]
+```
+
+### Extra Information - Functions:
+Functions are values too. They can be passed around just like other values.
+
+Function values may be used as function arguments and return values.
+
+Go functions may be closures.
+A closure is a function value that references variables from outside its body.
+The function may access and assign to the referenced variables; in this sense the function is "bound" to the variables.
+
+For example and playground surrounding this go check out the [Go Tour](https://go.dev/tour/moretypes/24).
+
+## Task:
+For this task, you'll be making Tick-Tack-Toe, We've made much of the game already.
+But we've not fully written the code out.
+
+Your task is to use the provided information on Pointers, Arrays, Slices and Maps, to complete the Tick-Tack-Toe Game.<br>
+Clone the repo or copy the files into your project, full instructions on each element of the code is found in `exercise-8.go`
+
+For your convenience, we've also provided two helper functions: `AllElementsSame` which checks if all the elements in an slice are identical, and a `PrintBoard` function to pretty print the Tick-Tack-Toe board in the console.
+
+NB:
+To work with matrices and pointers, GoLang needs parenthesis around the matrix when pointer referenced. Especially in functions:
+```go
+func matrixFunction(m *[][]int) {
+ (*m)[0][0] = 1
+}
+```
+
+An additional task for this exercise is to document(Comment/Godoc).
+Explain the logic of the code and the operations we are doing, how we are performing them,
+and why we are doing it this way: i.e using pointers.
+
+</details>
+
+<details>
+<summary><h2>Exercise 9: Structs</h2></summary>
+
+## Information: 
+
+For those of you familiar with `Python`, `Java` or `C`, The Go `struct` is equivalent to a `dictionary` or a `map`.
+
+A `struct` is a collection of fields.
+Struct fields are accessed using a dot.
+
+Object, Key, Value
+```go
+type Person struct {
+	FirstName string
+	LastName string
+}
+
+func main() {
+Prof := Person{}
+Prof.FirstName = "Christopher"
+Prof.LastName = "Frantz"
+fmt.Println(Prof)
+}
+```
+
+Struct fields can be accessed through a struct pointer.
+
+To access the field `X` of a struct when we have the struct pointer `p` we could write
+`(*p).X`.
+However, that notation is cumbersome, so the language permits us instead to write just `p.X`,
+without the explicit dereference.
+
+A struct literal denotes a newly allocated struct value by listing the values of its fields.
+
+You can list just a subset of fields by using the `Name:` syntax. (And the order of named fields is irrelevant.)
+
+The special prefix `&` returns a pointer to the struct value.
+
+```go
+func main() {
+TA := Person{FirstName: "Thor"} // LastName defaults to empty string ""
+}
+```
+
+Another note about structs is that a struct can contain another struct,
+for those familiar with `JSON` this is how one would nest data:
+i.e:
+```go
+type Book struct {
+Title     string
+Authors   []Author
+Languages []string
+}
+
+// Author represents the structure of an author.
+type Author struct {
+	Name      string
+	BirthYear int
+	DeathYear int
+}
+```
+is equivalent to:
+```json
+{
+  "title": "Book1",
+  "Authors": [
+    {
+      "Name": "Author1",
+      "BirthYear": 1890,
+      "DeathYear": 1965
+    },
+    {
+      "Name": "Author2",
+      "BirthYear": 1896,
+      "DeathYear": 1985
+    }
+  ],
+  "Languages": ["EN", "NO"]
+}
+```
+
+## Task:
+Within the `internal/util/struct` folder add a file and name it `struct.go`.
+Here you layout and make a nested struct of an object of your choosing, (Cars, Makeup, Books, Comics)
+but try to plan out what information you want, and how you nest it.<br>
+See book example above.
+
+Then within `internal/func` create a new file `exercise-9.go` here you import the structs, and attempt to work out how to add all the desired information for a struct into your object. 
+
+</details>
+
