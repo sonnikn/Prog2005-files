@@ -582,53 +582,52 @@ and why we are doing it this way: i.e using pointers.
 
 ## Information:
 
-For those of you familiar with `Python`, `Java` or `C`, The Go `struct` is equivalent to a `dictionary` or a `map`.
+A [`struct`](https://go.dev/tour/moretypes/2) is a data structure that lets us group (related) data together. It consists of a set of variables, each we call a field. An example of the `struct` is as follows:
 
-A `struct` is a collection of fields.
-Struct fields are accessed using a dot.
-
-Object, Key, Value
 ```go
+package main
+
+import "fmt"
+
 type Person struct {
 	FirstName string
 	LastName string
 }
 
 func main() {
-Prof := Person{}
-Prof.FirstName = "Christopher"
-Prof.LastName = "Frantz"
-fmt.Println(Prof)
+    // Instantiate a new object of type Person.
+    Prof := Person{}
+
+    // We can access its fields using the dot-operator.
+    Prof.FirstName = "Christopher"
+    Prof.LastName = "Frantz"
+
+    // Lastly, we can print the Person object.
+    fmt.Println(Prof)
 }
 ```
 
-Struct fields can be accessed through a struct pointer.
-
-To access the field `X` of a struct when we have the struct pointer `p` we could write
-`(*p).X`.
-However, that notation is cumbersome, so the language permits us instead to write just `p.X`,
-without the explicit dereference.
-
-A struct literal denotes a newly allocated struct value by listing the values of its fields.
-
-You can list just a subset of fields by using the `Name:` syntax. (And the order of named fields is irrelevant.)
-
-The special prefix `&` returns a pointer to the struct value.
+By default, fields are initialised to their respective zero values, i.e. `""` for strings and `0` for integers. We can optionally assign values to fields with the following:
 
 ```go
+package main
+
+type Person struct {
+	FirstName string
+	LastName string
+}
+
 func main() {
-TA := Person{FirstName: "Thor"} // LastName defaults to empty string ""
+    TA := Person{FirstName: "Thor"}
 }
 ```
 
-Another note about structs is that a struct can contain another struct,
-for those familiar with `JSON` this is how one would nest data:
-i.e:
+A `struct` can be composed with by other `struct`s:
 ```go
 type Book struct {
-Title     string
-Authors   []Author
-Languages []string
+    Title     string
+    Author   Author
+    Languages []string
 }
 
 // Author represents the structure of an author.
@@ -638,25 +637,7 @@ type Author struct {
 	DeathYear int
 }
 ```
-is equivalent to:
-```json
-{
-  "title": "Book1",
-  "Authors": [
-    {
-      "Name": "Author1",
-      "BirthYear": 1890,
-      "DeathYear": 1965
-    },
-    {
-      "Name": "Author2",
-      "BirthYear": 1896,
-      "DeathYear": 1985
-    }
-  ],
-  "Languages": ["EN", "NO"]
-}
-```
+
 
 ## Task:
 Within the `internal/util/struct` folder add a file and name it `struct.go`.
