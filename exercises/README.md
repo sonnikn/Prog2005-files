@@ -69,33 +69,14 @@ What is the best way to print the result?<br>
 <summary><h2>Exercise 3: Returns</h2></summary>
 
 ## Information:
-Golang has a `return` operand.<br>
-This operand is in most cases used primarily within functions (if not exclusively).
-
-To utilize the `return` operand within a function, the function first needs to be defined with a return type: 
+The `return` keyword returns from a function.
 
 ```go
+/// A function with an int return type will return an integer.
 func f(a int) int {
-    //function does something to a
     return a
 }
-````
-(TA Note: When you get familiar with making larger functions and start the assignment work, if the last line of your function is "redundant" a good practice is to `inline` the return statement.<br>
-Instead of:
-```go
-ret := a*b
-return ret
-// or
-ret := function(params)
-return ret
-````
-Write the operation into the return.
-```go
-return a*b
-// or
-return function(params)
-````
-)
+```
 
 ## Task:
 Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation on two numbers and return them. Both functions should return a value.
