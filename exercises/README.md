@@ -1,20 +1,20 @@
 
 # Exercises
 
-Utilize these optional exercises to become familiar with GoLang and get up to speed. For Exercises 1-9 we recommend to read and go through the [Go Tour](https://go.dev/tour/list)
+Utilize these optional exercises to become familiar with Golang and get up to speed. For Exercises 1-9 we recommend to read and go through the [Go Tour](https://go.dev/tour/list)
 
 <details>
-<summary><h2>Exercise 0: Setting up and running GoLang</h2></summary>
+<summary><h2>Exercise 0: Setting up and running Golang</h2></summary>
 
 ## Information:
-To initialize a GoLang Project we need to write or initialize the module file for the project (and/or the file).<br>
+To initialize a Golang Project we need to write or initialize the module file for the project (and/or the file).<br>
 This file is normally named `go.mod`, but rather than write this ourselves we can auto generate it by initializing the file or project folder using ...
 
 ```go
 go mod init [folder/file]
 ```
 
-This will automatically make the GoLang module file.
+This will automatically make the Golang module file.
 
 This is a modification file that contains information like the name of the module, the golang version and dependencies.
 This file is not actually meant to be run. To make an executable, we first need a .go file containing go source code.
@@ -30,17 +30,17 @@ go build [file/folder]
 This works both with absolute and relative paths (e.g., `go build .` attempts to build in the current folder).
 
 ## Task:
-In the `exercises` folder, initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
+In the `exercises` folder, initialize the Golang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
 </details>
 
 <details>
 <summary><h2>Exercise 1: Imports and Packages</h2></summary>
 
 ## Information:
-Similar to other languages like Python and C++, GoLang allows for multiple packages to be imported.<br>
-To import packages a single `import "package"` line can be declared at top level. GoLang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
+Similar to other languages like Python and C++, Golang allows for multiple packages to be imported.<br>
+To import packages a single `import "package"` line can be declared at top level. Golang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
 
-A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Databse](https://pkg.go.dev/)<br>
+A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Database](https://pkg.go.dev/)<br>
 (Hint: Might be beneficial to add this site to your bookmarks/favorites!)
 
 ## Task:
@@ -55,7 +55,7 @@ Challenge: Attempt to import packages so you can avoid deep sequential function 
 <summary><h2>Exercise 2: Functions</h2></summary>
 
 ## Information:
-In GoLang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
+In Golang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
 
 (Take note of the comments. If multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
 
@@ -69,33 +69,14 @@ What is the best way to print the result?<br>
 <summary><h2>Exercise 3: Returns</h2></summary>
 
 ## Information:
-GoLang has a `return` operand.<br>
-This operand is in most cases used primarily within functions (if not exclusively).
-
-To utilize the `return` operand within a function, the function first needs to be defined with a return type: 
+The `return` keyword returns from a function.
 
 ```go
+/// A function with an int return type will return an integer.
 func f(a int) int {
-    //function does something to a
     return a
 }
-````
-(TA Note: When you get familiar with making larger functions and start the assignment work, if the last line of your function is "redundant" a good practice is to `inline` the return statement.<br>
-Instead of:
-```go
-ret := a*b
-return ret
-// or
-ret := function(params)
-return ret
-````
-Write the operation into the return.
-```go
-return a*b
-// or
-return function(params)
-````
-)
+```
 
 ## Task:
 Write out the `ret` and `nakedRet` functions to do a random (Individually chosen) operation on two numbers and return them. Both functions should return a value.
@@ -107,7 +88,7 @@ The `ret` function should explicitly state what it returns `return x` with a ret
 
 ## Information:
 
-GoLang's basic types are:
+Golang's basic types are:
 ```go
 bool
 
@@ -189,7 +170,7 @@ u := int(f)
 ## Task:
 Short declare two variables `x1` and `y` they should be different datatypes: `int` and `float` or `complex`. <br>
 We want to get the hypotenuse from `x` and `y` as such we need to import a mathematical package that can do square root.<br>
-However the square root function might require the input to be of a certain datatype, GoLang also requires datatypes to be the same datatype to do operations with them.<br>
+However the square root function might require the input to be of a certain datatype, Golang also requires datatypes to be the same datatype to do operations with them.<br>
 Therefore you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
 
 But we want the final output to be in integers and the output from the square root function might not provide its return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
@@ -204,51 +185,83 @@ In the code we have also declared a variable for you: `s` we want you to convert
 <summary><h2>Exercise 6: for, if, else, switch and defer</h2></summary>
 
 ## Information:
+### For Loop
 This information is taken from [Go Tour Flow Control](https://go.dev/tour/flowcontrol/), we recommend you go there to play with the playground, but read the information below as the TA's have added a few more details.
 
-GoLang has only one looping construct, the `for` loop.
+Golang has only one looping construct, the `for` loop. The basic `for` loop has the following three components, separated by semicolons:
 
-The basic `for` loop has three components separated by semicolons:
+- The init statement: executed before the first iteration. It will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
+- The condition expression: evaluated before every iteration. It will stop iterating once the boolean condition evaluates to `false`.
+- The post statement: executed at the end of every iteration
 
-the init statement: executed before the first iteration
-the condition expression: evaluated before every iteration
-the post statement: executed at the end of every iteration
-
-The init statement will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
-
-The loop will stop iterating once the boolean condition evaluates to `false`. <br>
-The init and post statements are optional, at this point you can drop the semicolons: C's `while` is spelled `for` in GoLang.
-
-If you omit the loop condition it loops forever, so an infinite loop is compactly expressed.
-
-Note: Unlike other languages like C, Java, or JavaScript there are no parentheses surrounding the three components of the for statement and the braces `{ }` are always required.
-
-GoLang's `if` statements are similar to its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
-
-Like `for`, the `if` statement can start with a short statement to execute before the condition.
-
-Variables declared by the statement are only in scope until the end of the `if`.
-
-Variables declared inside an `if` short statement are also available inside any of the `else` blocks.
-
-A `switch` statement is a shorter way to write a sequence of `if` - `else` statements. It runs the first case whose value is equal to the condition expression.
-
-GoLang's `switch` is like the one in other languages, except that GoLang only runs the selected case, not all the cases that follow. i.e, the `break` statement that is needed at the end of each case in other languages is provided automatically in GoLang. Another important difference is that GoLang's `switch` cases need not be constants, and the values involved need not be integers.
-
-`switch` cases evaluate cases from top to bottom, stopping when a case succeeds.
-
-(For example,
 ```go
-switch i {
-case 0:
-case f():
+package main
+
+import "fmt"
+
+func main() {
+    // init        // condition   // post
+	for i := 0;    i < 10;        i++ {
+		fmt.Println(i)
+	}
 }
 ```
-does not call `f` if i==0.)
 
-`Switch` without a condition is the same as `switch true`.
+The init and post statements are optional.
 
-This construct can be a clean way to write long `if-then-else` chains, as the `break`is not needed if one case is found `true`.
+### While Loop
+As the init and post statements are optional in the for loop, the while loop omits them:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var i int = 10
+    for i < 10 {
+        fmt.Println(i)
+        i += 1
+    }
+}
+```
+
+### If Statement
+
+In Golang, `if` statements has a familiar syntax. It does have a special property where we can initialise a variable as part of the expression.
+
+```go
+package main
+
+import "fmt"
+
+// Do I afford the overpriced orange juice?
+func main() {
+    // Price of 1L orange juice
+    var orangeJuicePrice int = 60
+    var balance int = 100
+    
+    if balance >= orangeJuicePrice {
+        fmt.Println("Phew, I do afford that overpriced orange juice.")
+    } else {
+        fmt.Println("Inflation hurts. Might go with the apple juice instead...")
+    }
+
+    // We can also initialise a variable with the if statement
+    if appleJuicePrice := 32; balance >= appleJuicePrice {
+        fmt.Println("Can afford orange juice!")
+    } else {
+        fmt.Println("Better luck next time.")
+    }
+}
+```
+
+Variables declared by the statement are only in scope until the end of the `if`. It is noteworthy that variables declared inside an `if` short statement are also available inside any of the `else` blocks.
+
+### Switch Statement
+
+Go supports the `switch` statements, but it differs from most other languages as it only executes the first true condition. The `break` keyword is still supported and is used to break out of a case explicitly (useful if you have branches inside the case). A `switch` without a condition is the same as `switch true`.
+
 ```go
 t := time.Now()
 switch {
@@ -256,20 +269,23 @@ case t.Hour() < 12:
     fmt.Println("Good morning!")
 case t.Hour() < 17:
     fmt.Println("Good afternoon.")
+// Fallback if none of the above evaluates to true.
 default:
     fmt.Println("Good evening.")
 }
 ```
-Note: If a `switch` statement should fallback if none of the `case` evaluate `true` (e.g., for debugging), a `default` case is required. If not, the program will continue without matching any cases.<br>
-(TA Note: GoLang or your IDE's might complain if you write a `switch` without a `default` case.)
 
-A `defer` statement defers the execution of a function until the surrounding function returns.
+Note: Your IDE may complain if you omit the `default` case.
 
-The deferred call's arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.
+### Defer
 
-Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
+According to the [Go Tour](https://go.dev/tour/flowcontrol/13):
 
-For instance, the following program will print `counting` then `done` before counting down from 9 to 0:
+> Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
+
+This is a useful and powerful feature in Golang, and is often used to ensure that resources are cleaned up, e.g. closing file handlers or database connections. The deferred command must be a function, and its arguments are evaluated immediately. The function call is not executed until the surrounding function returns.
+
+In the following example, what will the program print?
 ```go
 func main() {
 	fmt.Println("counting")
@@ -283,10 +299,7 @@ func main() {
 ```
 
 ## Task:
-Use the `exercise-6.go` file to write your own file that combines `for`, `if`, `else`, `switch` (with `default`) and `defer`. <br>
-The program does not need to do anything important or fancy. You can just do random counting or number operations; just attempt to combine the different statements.
-
-Get familiar with how to use them and how they work.
+In `exercise-6.go`, we have prepared a template that you can explore the above concepts. How do they differ from languages you are already familiar with?
 </details>
 
 </details>
@@ -295,154 +308,11 @@ Get familiar with how to use them and how they work.
 <summary><h2>Exercise 7: Robust Structure and Refactor</h2></summary>
 
 ## Information:
-GoLang does not have hard requirements for project structures,
-but going forward the exercises should follow the suggested project structure at [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
+Go does not have hard requirements for project structures, and neither do we. It can still be benefitial to introduce some form of a structure to easier navigate the project or distribute work in collaborative projects. You will find multiple examples of project structures among the community, and one of these is found at [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
 
-We strongly recommend that for a robust project structure that you follow a project structure, below are some excerpts from the git above.
-We advise you read the full git in your own time.
+In this exercise, we challenge you to refactor this exercise project to become one large project. You can use the suggested project layout in [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
 
-## GoLang Directories:
-
-### `/cmd`
-
-Main applications for this project.
-
-The directory name for each application should match the name of the executable you want to have (e.g., `/cmd/myapp`).
-
-Don't put a lot of code in the application directory. If you think the code can be imported and used in other projects, then it should live in the `/pkg` directory. If the code is not reusable or if you don't want others to reuse it, put that code in the `/internal` directory. You'll be surprised what others will do, so be explicit about your intentions!
-
-It's common to have a small `main` function that imports and invokes the code from the `/internal` and `/pkg` directories and nothing else.
-
-### `/internal`
-
-Private application and library code.
-This is the code you don't want others importing in their applications or libraries.
-Note that this layout pattern is enforced by the Go compiler itself.
-
-Note that you are not limited to the top level `internal` directory.
-You can have more than one `internal` directory at any level of your project tree.
-
-You can optionally add a bit of extra structure to your internal packages
-to separate your shared and non-shared internal code.
-It's not required (especially for smaller projects),
-but it's nice to have visual clues showing the intended package use.
-Your actual application code can go in the `/internal/app` directory
-(e.g., `/internal/app/myapp`) and the code shared by those apps in the `/internal/pkg` directory
-(e.g., `/internal/pkg/myprivlib`).
-
-You use internal directories to make packages private.
-If you put a package inside an internal directory,
-then other packages can’t import it unless they share a common ancestor.
-And it’s the only directory named in Go’s documentation and has special compiler treatment.
-
-### `/pkg`
-
-Library code that's ok to use by external applications (e.g., `/pkg/mypubliclib`).
-Other projects will import these libraries expecting them to work, so think twice before you put something here :-)
-Note that the `internal` directory is a better way
-to ensure your private packages are not importable because it's enforced by Go.
-The `/pkg` directory is still a good way to explicitly communicate
-that the code in that directory is safe for use by others.
-
-It's also a way to group Go code in one place when your root directory contains lots of non-Go components and directories making it easier to run various Go tools.
-It's ok not to use it if your app project is really small and where an extra level of nesting doesn't add much value (unless you really want to :-)). Think about it when it's getting big enough and your root directory gets pretty busy (especially if you have a lot of non-Go app components).
-
-The `pkg` directory origins: The old Go source code used to use `pkg` for its packages and then various Go projects in the community started copying the pattern.
-
-## Service Application Directories
-
-### `/api`
-
-OpenAPI/Swagger specs, JSON schema files, protocol definition files, etc.
-
-## Web Application Directories
-
-### `/web`
-
-Web application specific components: static web assets, server side templates, etc.
-
-## Common Application Directories
-
-### `/configs`
-
-Configuration file templates or default configs.
-
-Put your `confd` or `consul-template` template files here.
-
-### `/build`
-
-Packaging and Continuous Integration.
-
-Put your cloud (AMI), container (Docker),
-OS (deb, rpm, pkg) package configurations and scripts in the `/build/package` directory.
-
-Put your CI configurations and scripts in the `/build/ci` directory.
-Note that some of the CI tools are very picky about the location of their config files.
-Try putting the config files in the `/build/ci` directory linking them to the location where the CI tools expect them
-(when possible).
-
-### `/test`
-
-Additional external test apps and test data. Feel free to structure the `/test` directory anyway you want. For bigger projects it makes sense to have a data subdirectory. For example, you can have `/test/data` or `/test/testdata` if you need Go to ignore what's in that directory. Note that Go will also ignore directories or files that begin with "." or "_", so you have more flexibility in terms of how you name your test data directory.
-
-## Other Directories
-
-### `/docs`
-
-Design and user documents (in addition to your godoc generated documentation).
-
-### `/assets`
-
-Other assets to go along with your repository (images, logos, etc).
-
-## Directories You Shouldn't Have!
-
-### `/src`
-
-Some Go projects do have a `src` folder, but it usually happens when the devs came from the Java world where it's a common pattern. If you can help yourself try not to adopt this Java pattern. You really don't want your Go code or Go projects to look like Java :-)
-
-## Example Project Structure:
-
-![Example of a GoLang Project Structure](./assets/img.png)
-
-## Task:
-Your task for this exercise is
-to refactor your local exercises project into a structured project structure as detailed below:
-
-```
-.
-├───exercises
-│   ├───cmd
-│   │   └───exercises
-│   │       └───app.go
-│   ├───internal
-│   │   ├───util
-│   │   │   ├───struct
-│   │   │   └───const
-│   │   └───func
-│   │       ├───exercises-0.go
-│   │       ├───exercises-1.go
-│   │       ├───exercises-2.go
-│   │       ├───exercises-3.go
-│   │       ├───exercises-4.go
-│   │       ├───exercises-5.go
-│   │       └───exercises-6.go
-│   ├───assests
-│   │   ├───img.png
-│   │   └───img_1.png
-│   └───README.md
-├───go.mod
-├───.gitignore
-└───README.md
-```
-Once you've refactored the project structure a few changes needs to be done to the exercises:
-
-- The declared packages in the exercises needs to be changed from `main` we recommend `function` or `_func`.
-  Since `func` is a keyword in GoLang we prepend a `_` to not cause errors.
-- Rename all the `main` functions for all the `exercise-X.go`files to `ExerciseX` (Note: To make a function in a package public, the function needs to start with a capital letter)
-- Make sure the `app.go` package is `main`.
-- Import the internal func package `import "exercises/exercises/internal/func"`
-- Make a single `main` function in the `app.go` file and call the different exercise functions: `_func.ExerciseX()`
+We will use the `internal` directory in later exercises.
 
 </details>
 
@@ -453,7 +323,7 @@ Once you've refactored the project structure a few changes needs to be done to t
 
 ### Pointers:
 
-Similarly to `C`, Go has pointers. A pointer holds the memory address of a value.
+Until this point, we declare a variable semantically as something that holds a value, e.g. an integer or a boolean value. A pointer is a variable that stores a memory address as its value. You can visit https://go.dev/tour/moretypes/1 to explore pointer syntax in Go.
 
 The type `*T` is a pointer to a `T` value.
 Its zero value is `nil`.
@@ -709,7 +579,7 @@ Clone the repo or copy the files into your project, full instructions on each el
 For your convenience, we've also provided two helper functions: `AllElementsSame` which checks if all the elements in an slice are identical, and a `PrintBoard` function to pretty print the Tick-Tack-Toe board in the console.
 
 NB:
-To work with matrices and pointers, GoLang needs parenthesis around the matrix when pointer referenced. Especially in functions:
+To work with matrices and pointers, Golang needs parenthesis around the matrix when pointer referenced. Especially in functions:
 ```go
 func matrixFunction(m *[][]int) {
  (*m)[0][0] = 1
@@ -727,53 +597,52 @@ and why we are doing it this way: i.e using pointers.
 
 ## Information:
 
-For those of you familiar with `Python`, `Java` or `C`, The Go `struct` is equivalent to a `dictionary` or a `map`.
+A [`struct`](https://go.dev/tour/moretypes/2) is a data structure that lets us group (related) data together. It consists of a set of variables, each we call a field. An example of the `struct` is as follows:
 
-A `struct` is a collection of fields.
-Struct fields are accessed using a dot.
-
-Object, Key, Value
 ```go
+package main
+
+import "fmt"
+
 type Person struct {
 	FirstName string
 	LastName string
 }
 
 func main() {
-Prof := Person{}
-Prof.FirstName = "Christopher"
-Prof.LastName = "Frantz"
-fmt.Println(Prof)
+    // Instantiate a new object of type Person.
+    Prof := Person{}
+
+    // We can access its fields using the dot-operator.
+    Prof.FirstName = "Christopher"
+    Prof.LastName = "Frantz"
+
+    // Lastly, we can print the Person object.
+    fmt.Println(Prof)
 }
 ```
 
-Struct fields can be accessed through a struct pointer.
-
-To access the field `X` of a struct when we have the struct pointer `p` we could write
-`(*p).X`.
-However, that notation is cumbersome, so the language permits us instead to write just `p.X`,
-without the explicit dereference.
-
-A struct literal denotes a newly allocated struct value by listing the values of its fields.
-
-You can list just a subset of fields by using the `Name:` syntax. (And the order of named fields is irrelevant.)
-
-The special prefix `&` returns a pointer to the struct value.
+By default, fields are initialised to their respective zero values, i.e. `""` for strings and `0` for integers. We can optionally assign values to fields with the following:
 
 ```go
+package main
+
+type Person struct {
+	FirstName string
+	LastName string
+}
+
 func main() {
-TA := Person{FirstName: "Thor"} // LastName defaults to empty string ""
+    TA := Person{FirstName: "Thor"}
 }
 ```
 
-Another note about structs is that a struct can contain another struct,
-for those familiar with `JSON` this is how one would nest data:
-i.e:
+A `struct` can be composed with by other `struct`s:
 ```go
 type Book struct {
-Title     string
-Authors   []Author
-Languages []string
+    Title     string
+    Author   Author
+    Languages []string
 }
 
 // Author represents the structure of an author.
@@ -783,25 +652,7 @@ type Author struct {
 	DeathYear int
 }
 ```
-is equivalent to:
-```json
-{
-  "title": "Book1",
-  "Authors": [
-    {
-      "Name": "Author1",
-      "BirthYear": 1890,
-      "DeathYear": 1965
-    },
-    {
-      "Name": "Author2",
-      "BirthYear": 1896,
-      "DeathYear": 1985
-    }
-  ],
-  "Languages": ["EN", "NO"]
-}
-```
+
 
 ## Task:
 Within the `internal/util/struct` folder add a file and name it `struct.go`.
