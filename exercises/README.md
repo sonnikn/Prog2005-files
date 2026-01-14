@@ -40,7 +40,7 @@ In the `exercises` folder, initialize the Golang Module for `exercises` afterwar
 Similar to other languages like Python and C++, Golang allows for multiple packages to be imported.<br>
 To import packages a single `import "package"` line can be declared at top level. Golang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
 
-A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Databse](https://pkg.go.dev/)<br>
+A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Database](https://pkg.go.dev/)<br>
 (Hint: Might be beneficial to add this site to your bookmarks/favorites!)
 
 ## Task:
