@@ -280,6 +280,8 @@ Go does not have hard requirements for project structures, and neither do we. It
 
 In this exercise, we challenge you to refactor this exercise project to become one large project. You can use the suggested project layout in [golang-standards/project-layout](https://github.com/golang-standards/project-layout).
 
+We will use the `internal` directory in later exercises.
+
 </details>
 
 <details>
