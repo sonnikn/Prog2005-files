@@ -185,51 +185,83 @@ In the code we have also declared a variable for you: `s` we want you to convert
 <summary><h2>Exercise 6: for, if, else, switch and defer</h2></summary>
 
 ## Information:
+### For Loop
 This information is taken from [Go Tour Flow Control](https://go.dev/tour/flowcontrol/), we recommend you go there to play with the playground, but read the information below as the TA's have added a few more details.
 
-Golang has only one looping construct, the `for` loop.
+Golang has only one looping construct, the `for` loop. The basic `for` loop has the following three components, separated by semicolons:
 
-The basic `for` loop has three components separated by semicolons:
+- The init statement: executed before the first iteration. It will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
+- The condition expression: evaluated before every iteration. It will stop iterating once the boolean condition evaluates to `false`.
+- The post statement: executed at the end of every iteration
 
-the init statement: executed before the first iteration
-the condition expression: evaluated before every iteration
-the post statement: executed at the end of every iteration
-
-The init statement will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
-
-The loop will stop iterating once the boolean condition evaluates to `false`. <br>
-The init and post statements are optional, at this point you can drop the semicolons: C's `while` is spelled `for` in Golang.
-
-If you omit the loop condition it loops forever, so an infinite loop is compactly expressed.
-
-Note: Unlike other languages like C, Java, or JavaScript there are no parentheses surrounding the three components of the for statement and the braces `{ }` are always required.
-
-Golang's `if` statements are similar to its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
-
-Like `for`, the `if` statement can start with a short statement to execute before the condition.
-
-Variables declared by the statement are only in scope until the end of the `if`.
-
-Variables declared inside an `if` short statement are also available inside any of the `else` blocks.
-
-A `switch` statement is a shorter way to write a sequence of `if` - `else` statements. It runs the first case whose value is equal to the condition expression.
-
-Golang's `switch` is like the one in other languages, except that Golang only runs the selected case, not all the cases that follow. i.e, the `break` statement that is needed at the end of each case in other languages is provided automatically in Golang. Another important difference is that Golang's `switch` cases need not be constants, and the values involved need not be integers.
-
-`switch` cases evaluate cases from top to bottom, stopping when a case succeeds.
-
-(For example,
 ```go
-switch i {
-case 0:
-case f():
+package main
+
+import "fmt"
+
+func main() {
+    // init        // condition   // post
+	for i := 0;    i < 10;        i++ {
+		fmt.Println(i)
+	}
 }
 ```
-does not call `f` if i==0.)
 
-`Switch` without a condition is the same as `switch true`.
+The init and post statements are optional.
 
-This construct can be a clean way to write long `if-then-else` chains, as the `break`is not needed if one case is found `true`.
+### While Loop
+As the init and post statements are optional in the for loop, the while loop omits them:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var i int = 10
+    for i < 10 {
+        fmt.Println(i)
+        i += 1
+    }
+}
+```
+
+### If Statement
+
+In Golang, `if` statements has a familiar syntax. It does have a special property where we can initialise a variable as part of the expression.
+
+```go
+package main
+
+import "fmt"
+
+// Do I afford the overpriced orange juice?
+func main() {
+    // Price of 1L orange juice
+    var orangeJuicePrice int = 60
+    var balance int = 100
+    
+    if balance >= orangeJuicePrice {
+        fmt.Println("Phew, I do afford that overpriced orange juice.")
+    } else {
+        fmt.Println("Inflation hurts. Might go with the apple juice instead...")
+    }
+
+    // We can also initialise a variable with the if statement
+    if appleJuicePrice := 32; balance >= appleJuicePrice {
+        fmt.Println("Can afford orange juice!")
+    } else {
+        fmt.Println("Better luck next time.")
+    }
+}
+```
+
+Variables declared by the statement are only in scope until the end of the `if`. It is noteworthy that variables declared inside an `if` short statement are also available inside any of the `else` blocks.
+
+### Switch Statement
+
+Go supports the `switch` statements, but it differs from most other languages as it only executes the first true condition. The `break` keyword is still supported and is used to break out of a case explicitly (useful if you have branches inside the case). A `switch` without a condition is the same as `switch true`.
+
 ```go
 t := time.Now()
 switch {
@@ -237,20 +269,23 @@ case t.Hour() < 12:
     fmt.Println("Good morning!")
 case t.Hour() < 17:
     fmt.Println("Good afternoon.")
+// Fallback if none of the above evaluates to true.
 default:
     fmt.Println("Good evening.")
 }
 ```
-Note: If a `switch` statement should fallback if none of the `case` evaluate `true` (e.g., for debugging), a `default` case is required. If not, the program will continue without matching any cases.<br>
-(TA Note: Golang or your IDE's might complain if you write a `switch` without a `default` case.)
 
-A `defer` statement defers the execution of a function until the surrounding function returns.
+Note: Your IDE may complain if you omit the `default` case.
 
-The deferred call's arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.
+### Defer
 
-Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
+According to the [Go Tour](https://go.dev/tour/flowcontrol/13):
 
-For instance, the following program will print `counting` then `done` before counting down from 9 to 0:
+> Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in last-in-first-out order.
+
+This is a useful and powerful feature in Golang, and is often used to ensure that resources are cleaned up, e.g. closing file handlers or database connections. The deferred command must be a function, and its arguments are evaluated immediately. The function call is not executed until the surrounding function returns.
+
+In the following example, what will the program print?
 ```go
 func main() {
 	fmt.Println("counting")
@@ -264,10 +299,7 @@ func main() {
 ```
 
 ## Task:
-Use the `exercise-6.go` file to write your own file that combines `for`, `if`, `else`, `switch` (with `default`) and `defer`. <br>
-The program does not need to do anything important or fancy. You can just do random counting or number operations; just attempt to combine the different statements.
-
-Get familiar with how to use them and how they work.
+In `exercise-6.go`, we have prepared a template that you can explore the above concepts. How do they differ from languages you are already familiar with?
 </details>
 
 </details>
