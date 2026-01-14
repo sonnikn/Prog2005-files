@@ -308,7 +308,7 @@ In this exercise, we challenge you to refactor this exercise project to become o
 
 ### Pointers:
 
-Similarly to `C`, Go has pointers. A pointer holds the memory address of a value.
+Until this point, we declare a variable semantically as something that holds a value, e.g. an integer or a boolean value. A pointer is a variable that stores a memory address as its value. You can visit https://go.dev/tour/moretypes/1 to explore pointer syntax in Go.
 
 The type `*T` is a pointer to a `T` value.
 Its zero value is `nil`.
