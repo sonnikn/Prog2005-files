@@ -1,20 +1,20 @@
 
 # Exercises
 
-Utilize these optional exercises to become familiar with GoLang and get up to speed. For Exercises 1-9 we recommend to read and go through the [Go Tour](https://go.dev/tour/list)
+Utilize these optional exercises to become familiar with Golang and get up to speed. For Exercises 1-9 we recommend to read and go through the [Go Tour](https://go.dev/tour/list)
 
 <details>
-<summary><h2>Exercise 0: Setting up and running GoLang</h2></summary>
+<summary><h2>Exercise 0: Setting up and running Golang</h2></summary>
 
 ## Information:
-To initialize a GoLang Project we need to write or initialize the module file for the project (and/or the file).<br>
+To initialize a Golang Project we need to write or initialize the module file for the project (and/or the file).<br>
 This file is normally named `go.mod`, but rather than write this ourselves we can auto generate it by initializing the file or project folder using ...
 
 ```go
 go mod init [folder/file]
 ```
 
-This will automatically make the GoLang module file.
+This will automatically make the Golang module file.
 
 This is a modification file that contains information like the name of the module, the golang version and dependencies.
 This file is not actually meant to be run. To make an executable, we first need a .go file containing go source code.
@@ -30,15 +30,15 @@ go build [file/folder]
 This works both with absolute and relative paths (e.g., `go build .` attempts to build in the current folder).
 
 ## Task:
-In the `exercises` folder, initialize the GoLang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
+In the `exercises` folder, initialize the Golang Module for `exercises` afterwards run the file `exercise-0.go`, finally build the file.
 </details>
 
 <details>
 <summary><h2>Exercise 1: Imports and Packages</h2></summary>
 
 ## Information:
-Similar to other languages like Python and C++, GoLang allows for multiple packages to be imported.<br>
-To import packages a single `import "package"` line can be declared at top level. GoLang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
+Similar to other languages like Python and C++, Golang allows for multiple packages to be imported.<br>
+To import packages a single `import "package"` line can be declared at top level. Golang accepts multiple import lines. To do so, we can collect our imports using parentheses `( )`.
 
 A good 'go to' tool to keep in mind for the course to find packages is the [Go Package Databse](https://pkg.go.dev/)<br>
 (Hint: Might be beneficial to add this site to your bookmarks/favorites!)
@@ -55,7 +55,7 @@ Challenge: Attempt to import packages so you can avoid deep sequential function 
 <summary><h2>Exercise 2: Functions</h2></summary>
 
 ## Information:
-In GoLang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
+In Golang a function is defined using `func` as shown in the previous exercises. Similar to many statically typed compiled programming languages, Go requires explicit parameter types and return type declarations.
 
 (Take note of the comments. If multiple parameters are of the same datatype, we only need to define the datatype once. Attempt to find out how to do this.)
 
@@ -69,7 +69,7 @@ What is the best way to print the result?<br>
 <summary><h2>Exercise 3: Returns</h2></summary>
 
 ## Information:
-GoLang has a `return` operand.<br>
+Golang has a `return` operand.<br>
 This operand is in most cases used primarily within functions (if not exclusively).
 
 To utilize the `return` operand within a function, the function first needs to be defined with a return type: 
@@ -107,7 +107,7 @@ The `ret` function should explicitly state what it returns `return x` with a ret
 
 ## Information:
 
-GoLang's basic types are:
+Golang's basic types are:
 ```go
 bool
 
@@ -189,7 +189,7 @@ u := int(f)
 ## Task:
 Short declare two variables `x1` and `y` they should be different datatypes: `int` and `float` or `complex`. <br>
 We want to get the hypotenuse from `x` and `y` as such we need to import a mathematical package that can do square root.<br>
-However the square root function might require the input to be of a certain datatype, GoLang also requires datatypes to be the same datatype to do operations with them.<br>
+However the square root function might require the input to be of a certain datatype, Golang also requires datatypes to be the same datatype to do operations with them.<br>
 Therefore you would need to convert the `x1` variable over to the same datatype as `y`, this is your `x2` variable.
 
 But we want the final output to be in integers and the output from the square root function might not provide its return value in `ìnt`, so convert the value from square root function: `v` into `z` as an `int`.<br>
@@ -206,7 +206,7 @@ In the code we have also declared a variable for you: `s` we want you to convert
 ## Information:
 This information is taken from [Go Tour Flow Control](https://go.dev/tour/flowcontrol/), we recommend you go there to play with the playground, but read the information below as the TA's have added a few more details.
 
-GoLang has only one looping construct, the `for` loop.
+Golang has only one looping construct, the `for` loop.
 
 The basic `for` loop has three components separated by semicolons:
 
@@ -217,13 +217,13 @@ the post statement: executed at the end of every iteration
 The init statement will often be a short variable declaration, and the variables declared there are visible only in the scope of the `for` statement.
 
 The loop will stop iterating once the boolean condition evaluates to `false`. <br>
-The init and post statements are optional, at this point you can drop the semicolons: C's `while` is spelled `for` in GoLang.
+The init and post statements are optional, at this point you can drop the semicolons: C's `while` is spelled `for` in Golang.
 
 If you omit the loop condition it loops forever, so an infinite loop is compactly expressed.
 
 Note: Unlike other languages like C, Java, or JavaScript there are no parentheses surrounding the three components of the for statement and the braces `{ }` are always required.
 
-GoLang's `if` statements are similar to its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
+Golang's `if` statements are similar to its `for` loops; the expression need not be surrounded by parentheses `( )` but the braces `{ }` are required.
 
 Like `for`, the `if` statement can start with a short statement to execute before the condition.
 
@@ -233,7 +233,7 @@ Variables declared inside an `if` short statement are also available inside any 
 
 A `switch` statement is a shorter way to write a sequence of `if` - `else` statements. It runs the first case whose value is equal to the condition expression.
 
-GoLang's `switch` is like the one in other languages, except that GoLang only runs the selected case, not all the cases that follow. i.e, the `break` statement that is needed at the end of each case in other languages is provided automatically in GoLang. Another important difference is that GoLang's `switch` cases need not be constants, and the values involved need not be integers.
+Golang's `switch` is like the one in other languages, except that Golang only runs the selected case, not all the cases that follow. i.e, the `break` statement that is needed at the end of each case in other languages is provided automatically in Golang. Another important difference is that Golang's `switch` cases need not be constants, and the values involved need not be integers.
 
 `switch` cases evaluate cases from top to bottom, stopping when a case succeeds.
 
@@ -261,7 +261,7 @@ default:
 }
 ```
 Note: If a `switch` statement should fallback if none of the `case` evaluate `true` (e.g., for debugging), a `default` case is required. If not, the program will continue without matching any cases.<br>
-(TA Note: GoLang or your IDE's might complain if you write a `switch` without a `default` case.)
+(TA Note: Golang or your IDE's might complain if you write a `switch` without a `default` case.)
 
 A `defer` statement defers the execution of a function until the surrounding function returns.
 
@@ -564,7 +564,7 @@ Clone the repo or copy the files into your project, full instructions on each el
 For your convenience, we've also provided two helper functions: `AllElementsSame` which checks if all the elements in an slice are identical, and a `PrintBoard` function to pretty print the Tick-Tack-Toe board in the console.
 
 NB:
-To work with matrices and pointers, GoLang needs parenthesis around the matrix when pointer referenced. Especially in functions:
+To work with matrices and pointers, Golang needs parenthesis around the matrix when pointer referenced. Especially in functions:
 ```go
 func matrixFunction(m *[][]int) {
  (*m)[0][0] = 1
