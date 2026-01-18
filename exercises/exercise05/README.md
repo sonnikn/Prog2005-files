@@ -1,26 +1,56 @@
 # Exercise 5: Type Inference and Conversions
 
-## Information:
-When declaring a variable without specifying an explicit type (either by using the := syntax or var = expression syntax), the variable's type is inferred from the value on the right hand side.
+## Information
+In this exercise, we will expand upon type inference and explore type conversions.
 
-When the right-hand side of the declaration is typed, the new variable is of that same type:
+### Type Inference
+In the previous task, we mentioned "type inference". This is a mechanism where the compiler can infer, or assume, the variable's type. Suppose the following example:
 ```go
 var i int
 j := i // j is an int
 ```
-But when the right-hand side contains an untyped numeric constant, the new variable may be an int, float64, or complex128 depending on the precision of the constant:
+
+We explicitly declare `i` as an integer. On the next line, the compiler infers `j`'s type. We can also infer from literals as follow:
 ```go
 i := 42           // int
 f := 3.142        // float64
 g := 0.867 + 0.5i // complex128
 ```
 
-The expression `T(v)` converts the value `v` to the type `T`.
+### Type Conversion
+In some situations, we must convert types to complete some operation. For example, consider the following example:
+
 ```go
-i := 42
-f := float64(i)
-u := int(f)
+var population := 5600000
+fmt.Println("The population is: " + population)
 ```
+
+We try to concatenate a string literal with an integer. This does not work, because the concatenation requires two strings. To convert the integer to a string representation, we can use the `strconv` package:
+
+```go
+package main
+
+import (
+    "fmt"
+    "strconv"
+)
+
+func main() {
+    var population := 5600000
+    fmt.Println("The population is: " + strconv.Itoa(population))
+}
+```
+
+There are other ways to convert types. We can for example convert a string to a float:
+
+```go
+func main() {
+    var population int = 5600000
+    var convertedPopulation float64 = float64(population)
+}
+```
+
+A common pattern in type conversion is to use the type as if it is a function. In the above example, we convert population to type float64 with `float64(...)`.
 
 ## Task:
 Short declare two variables `x1` and `y` they should be different datatypes: `int` and `float` or `complex`. <br>
