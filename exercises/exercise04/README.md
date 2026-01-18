@@ -1,8 +1,10 @@
 # Exercise 4: Types, Variables, Short Declarations, and Constants
 
 ## Information:
+In this exercise, we will discuss Golang's basic data types and provide a short introduction to variables and constants.
 
-Golang's basic types are:
+## Basic Types
+The basic types in Golang are the following:
 ```go
 bool
 
@@ -21,35 +23,118 @@ float32 float64
 complex64 complex128
 ```
 
-Unhelpfully, the specification states that the `int`, `uint`, and `uintptr` are either 32 bits or 64-bits. In practise, they are usually 32 bits on 32-bit systems and 64 bits on 64-bit systems, but this is a guarantee.
+Unhelpfully, the specification states that the `int`, `uint`, and `uintptr` are either 32 bits or 64-bits. In practise, they are usually 32 bits on 32-bit systems and 64 bits on 64-bit systems.
 
-**When you need an integer value you should use `int`!** unless you have a **specific** reason to use a sized or unsigned integer type.
+## vars and consts
 
-The `var` statement declares one or more variables, the type is last.<br>
-A `var` statement can be at package or function level, package level is typically referred to as a global level in other languages.
-Unlike traditional global level variables, package level variables need to be exported out of the package explicitly.
-This is done by capitalizing the name of the variable (`var Export_this` vs `var dont_export_this`).
+Go supports both explicit type declarations and type inference. With this, there are a couple of ways to declare variables.
+```go
+// Country data
+// ---------------------------
 
-A `var` declaration can include initializers, one per variable.<br>
-If an initializer is present, the type can be omitted; the variable will take the type of the initializer.
+// No initial value. The default value is the zero value. For strings, this is:
+// "". For ints: 0. For bools: false
+var countryName string
 
-Variables declared without an explicit initial value are given their zero value.<br>
-The zero value is:
+// With initial value
+var population int = 5600000
 
-- 0 for numeric types,
-- false for the boolean type,
-- "" (the empty string) for strings.
+// With type inference
+var currency := "NOK"
 
-Inside a function, the `:=` short assignment statement can be used in place of a var declaration with implicit type.<br>
-Outside a function, every statement begins with a keyword (`var`, `func`, and so on), so the `:=` construct is not available.<br>
-(TA Note: Remember the `:=` operator! When you start assignments and work on them, knowing about the short form variable declaration will be extremely helpful!)
+// Multiple variables with explicit type (same type)
+var capital, largestCounty string = "Oslo", "Innlandet" // (in area)
 
-Constants are declared like variables, but with the `const` keyword.<br>
-Constants can be character, string, boolean, or numeric values.<br>
-Constants cannot be declared using the := syntax.<br>
+// Multiple variables with type inference (different types)
+var isMonarchy, policyRate := true, 0.04
+```
+
+The above example declares data about Norway with the `var` keyword. That means the their value can be changed. It does not mean the values are mutable, as strings by in Go are immutable. `const`s on the other hand are immutable, meaning their values cannot change. They are declared like `var`s, but we cannot use the `:=` operator.
+
+For our use-case, the performance difference is negligible. To improve the code's readability, we can modify it as follow:
+
+```go
+// The country name will most likely not change
+const countryName string = "Norway"
+
+// Population fluctuates constantly
+var population int = 5600000
+```
+
+## Scope and Visibility
+Variables' lifetime can be determined by, but is not exclusively limited to, their scope. Suppose the following program:
+
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func getCountry() string {
+	var countryName string = "Norway"
+	var population int = 5600000
+
+    // strconv.Itoa converts int to string
+	return "Name: " + countryName + ". Population: " + strconv.Itoa(population)
+}
+
+func main() {
+	fmt.Println(getCountry())
+
+    fmt.Println(countryName) // will not compile
+    fmt.Println(population)  // also will not compile
+}
+```
+
+`countryName` and `population` lives in the scope of `getCountry()`. They cannot be accessed by `main()`. We can also declare visibility at the package scope. Go's approach to this is to use PascalCase for public variables and camelCase for private variables.
+
+```go
+// countries/countries.go
+package countries
+
+var CountryName string = "Norway" // accessible outside the package
+var population int = 5600000      // inaccessible outside the package
+
+// main.go
+package main
+
+import (
+    "fmt"
+    "exercise04/countries"
+)
+
+func main() {
+    fmt.Println("Country name: " + countries.CountryName)
+    fmt.Println("Population: " + countries.population)    // will not compile
+}
+```
 
 ## Task:
-Declare a single variable, several variables in one statment and a `const` on the package level, with and without initialization. In the `assign` function declare a variable using the short hand operation.
+For this task, complete the following subtasks:
+
+a) Declare one variable with an explicit type.
+
+---
+
+b) Declare one variable with type inference.
+
+---
+
+c) Declare multiple variables in one statment with expicit type.
+
+---
+
+d) Declare multiple variables in one statment with type inference.
+
+---
+
+e) Declare a `const` in the package scope, with and without initialization. Consider how we can determine their visibility to other packages.
+
+---
+
+f) In the `assign` function declare a variable using the short hand operation.
 
 The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed package level variable.
 
