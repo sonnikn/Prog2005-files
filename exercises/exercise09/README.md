@@ -59,10 +59,21 @@ type Author struct {
 
 
 ## Task:
-<!-- TODO Khai: Write a better task description -->
-Within the `internal/util/struct` folder add a file and name it `struct.go`.
-Here you layout and make a nested struct of an object of your choosing, (Cars, Makeup, Books, Comics)
-but try to plan out what information you want, and how you nest it.<br>
-See book example above.
+Using concepts from exercises 1 through 9, we will write a slightly more sophisticated and interesting program.
 
-Then within `internal/func` create a new file `exercise-9.go` here you import the structs, and attempt to work out how to add all the desired information for a struct into your object.
+At NTNU Gjøvik's library, the system to manage their books is offline. As a temporary solution, they have requested us to write a new service to keep record of their books inventory. They have the following functional requirements:
+
+- The program must be a command-line application.
+- The program keeps running in a loop, and only ends if a keyboard interrupt or an escape command (e.g. `exit` or `quit`) is sent.
+- Currently, the program should only act as a searchable database of the library's books. For now, only the author can be looked up.
+
+They requested the Orakel service for some technical requirements to help us getting started, and the following was provided:
+
+- To keep the program running, it uses a while loop that only breaks if the `exit` or `quit` condition, or similar, is satisfied.
+- On each iteration, the user can either enter that exit condition or the `search` keyword. This keyword will open a new menu where the user can search for an author. If the author exists, then their info and books' titles will be printed to console. If not, then the program will go back to the "main menu".
+
+You can be creative with your solutions. This is an open ended task, so there is room for a variety of approaches. Additionally, you can hard code the authors (minimum 2) and the books (minimum 3 per author). We suggest the following limitations:
+- Use standard libraries only
+- You can include file I/O if you wish to do so. If not, then it's okay to hard code the authors and books.
+
+As a starting template, we have provided some source code. Feel free to use or discard it.
