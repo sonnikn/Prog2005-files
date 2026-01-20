@@ -5,18 +5,36 @@ The `return` keyword returns from a function.
 
 ```go
 /// A function with an int return type will return an integer.
-func f(a int) int {
-    return a
+func add(a, b int) int {
+    return a + b
+}
+```
+
+### What is a Naked Return?
+A **naked return** (also called a "bare return") is a `return` statement without explicitly specifying what values to return. This only works when you use **named return values** in the function signature.
+
+**Example with named return values:**
+```go
+func add(a, b int) (sum int) {
+    sum = a + b
+    return // naked return - returns the value of 'sum'
 }
 ```
 
 ## Task:
-Complete the `ret()` and `nakedRet()` to perform an arbitrary (individually chosen) operation on two numbers and return them. Both functions should return a value. The `ret` function should explicitly state what it returns `return x` with a return statement, while the `nakedRet` function should not explicitly state what it returns with a return statement.
+Complete both functions in the code to perform an operation on two integer parameters and return the result.
 
-As an experiment, you can observe what happens if the function returns no value, i.e.
+1. **`ret()`**: Use an explicit return (e.g., `return a + b`)
+2. **`nakedRet()`**: Use a named return value and naked return (e.g., `(result int)` in signature, then `return` alone)
+3. Both functions should perform the same operation
 
+**Experiment:** Try using `return` without a value in a function with and without named return values to see what happens.
 ```go
-func f(a int) int {
+func f() int {
     return // Notice there is no apparent return value here
+}
+
+func f() (x int) {
+return // Notice there is no apparent return value here
 }
 ```

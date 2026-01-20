@@ -22,4 +22,4 @@ Import a format package to replace the `A` in the code of `main.go`, that will a
 The TA's favorite number is `π`, and everytime you run the code they get a random number of problems.
 Can you find one or more packages to import that are able to print the values of Pi and generate random numbers?
 
-Challenge: Attempt to import packages so you can avoid deep sequential function calls i.e x.y.z() keep it at a x.y()
+Challenge: Attempt to import packages so you can avoid deep sequential function calls i.e avoid `[package].[package].[function()]` try to keep it at a `[package].[function()]`

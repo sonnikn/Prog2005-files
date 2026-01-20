@@ -139,3 +139,5 @@ f) In the `assign` function declare a variable using the short hand operation.
 The `assign` function should take one of your variables as a parameter and then assign the `local` variable to your passed package level variable.
 
 See what happens if the declared type in the function and the initialized type or defined type of your package level variables mismatch, you could also attempt to assign a variable value to the `const`.
+
+Hint: `assign()` does not change variables passed by the caller, as Go defaults to  `pass-by-value`. To change the original value, the parameter is usually passed by reference. There are exceptions to this, like slices. More about this in exercise 8.
