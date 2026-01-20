@@ -1,11 +1,11 @@
 package main
 
 func swap( /* Param A, Param B, Datatype */ ) /* Return type */ {
-	// Your code Here
+	// Your code here
 }
 
 func div( /* Datatype Param A, Datatype Param B */ ) /* Return type */ {
-	//TODO:: Your code Here
+	// Your code here
 }
 
 func main() {
