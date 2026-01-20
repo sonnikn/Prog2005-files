@@ -40,13 +40,13 @@ var countryName string
 var population int = 5600000
 
 // With type inference
-var currency := "NOK"
+currency := "NOK"
 
 // Multiple variables with explicit type (same type)
 var capital, largestCounty string = "Oslo", "Innlandet" // (in area)
 
 // Multiple variables with type inference (different types)
-var isMonarchy, policyRate := true, 0.04
+isMonarchy, policyRate := true, 0.04
 ```
 
 The above example declares data about Norway with the `var` keyword. That means the their value can be changed. It does not mean the values are mutable, as strings by in Go are immutable. `const`s on the other hand are immutable, meaning their values cannot change. They are declared like `var`s, but we cannot use the `:=` operator.
