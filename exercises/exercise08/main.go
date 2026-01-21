@@ -3,7 +3,7 @@ package main
 import (
 	"A"
 	"B"
-/* like previous exercises you still need to find the correct imports for certain functions based on context */
+/* Like previous exercises you still need to find the correct imports for certain functions based on context */
 )
 
 var x, y int
@@ -15,8 +15,8 @@ var playerPieces /* Make a Map of Key: String, Value:string */
 var board /* Initialize a 2d Matrix Tick Tack Toe, use underscore as empty */
 
 func canPlayMove(/* Player, boardState */) bool {
-	if (/* is the selected square available? i.e is it "_" */ {
-		/* if it was available, place the player, who's turn it is, piece on the board */
+	if (/* Is the selected square available? i.e., is it "_" */ {
+		/* If it was available, place the current player's piece on the board */
 		return true
 	}
 
@@ -60,7 +60,7 @@ func Exercise8() {
 
 	PrintBoard(board) 
 
-	/* iterate over playerTurns, we do not care about indexes here, but we want each value passing to a variable named player */
+	/* Iterate over playerTurns, we do not care about indexes here, but we want each value passing to a variable named player */
 		x, y = 0, 0
 		A.Printf("%s: Select Square to play 1-3, i.e: 1 3\n", player)
 		for x == 0 && y == 0 {
