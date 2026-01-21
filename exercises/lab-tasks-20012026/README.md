@@ -1,6 +1,6 @@
 # Go basics
 
-## What do i need to run a go project?
+## What do I need to run a go project?
 A go.mod file with the following content:
 
 ```go.mod
@@ -21,7 +21,7 @@ func main() {
 }
 ```
 
-*Thats it for the code itself*
+*That's it for the code itself*
 
 Open a terminal in the directory where the go.mod and main.go files are located, 
 and write the following to run the program:
@@ -29,20 +29,20 @@ and write the following to run the program:
 `go run main.go`
 
 
-## Where can i find go packages?
+## Where can I find go packages?
 Navigate to this website: `https://pkg.go.dev/`.
-Common packages include `net/http`, `log`, `context`, `fmt`, `json`, `errors`, `io`, `math` among others.
+Common packages include `net/http`, `log`, `context`, `fmt`, `json`, `errors`, `io`, `math`, amongst others.
 
 
-## What coding practices should i follow?
+## What coding practices should I follow?
 There are no *answers* to this, but following industry standards set by `Google` or `Uber` might be beneficial.
 You can find Googles styleguide here: `https://google.github.io/styleguide/go/best-practices`.
 
-This guide discuss how to name things and other useful tips on how to always stay consistent when writing *go* code.
+This guide discuss how to name things and other useful tips on how to always stay consistent when writing *Go* code.
 
 
-## How should i structure my code?
-Again, there are no correct answers to this, but try to keep the code somewhat modular and readable.
+## How should I structure my code?
+Again, there are no correct answers to this, but try to keep the code modular and readable.
 Don't leave *magic numbers* and other constants out in the open, extract them from the code to make it easier to both review and maintain.
 
 Here is an example:
@@ -61,7 +61,7 @@ func MultiplyByTen(number int) int {
 ```
 
 Related functionality should remain close together. One example is structs and methods on said structs.
-Having them close by each other makes revision and reviewing simpler.
+Having them in close proximity makes revisions and reviews easier.
 
 Here is an example:
 ```go
@@ -81,14 +81,14 @@ Look at other go projects on `https://www.github.com` for inspiration on how to 
 
 
 ## Tasks
-Lets incorporate this newfound knowledge with some simple tasks.
-When reading the task-descriptions, try to make some smaller issues/sub-tasks to complete the different tasks.
-If you are stuck and don't know what syntax to use, look at online resources (preferrably not an LLM).
-These tasks are designed to be completed sequentially, e.g. task 1, then task 2 etc.
-You can write all the code in one file (main.go).
+Let's train some of these practice using some simple tasks.
+When reading the task descriptions, try to make some smaller issues/sub-tasks to complete the different tasks.
+If you are stuck and don't know what syntax to use, look at online resources (preferrably not an LLM, so your brain remains more active, and less in copy-paste mode).
+These tasks are designed to be completed sequentially, i.e., Task 1, then Task 2, etc.
+You can write all the code in one file (e.g., main.go).
 
 
-### Task 1 - for-loop
+### Task 1 - For-loop
 Write a program that prints all the elements of a list. Run the program to see the results.
 
 Help: You can copy the following code:
@@ -100,9 +100,9 @@ myList = append(myList, 1, 2, 3, 4, 5)
 Hint: `range`, did you remember the `go.mod`?
 
 
-### Task 2 - struct
+### Task 2 - Struct
 Extend the previous task. The program needs to keep track of students from `NTNU`.
-Each student has a name, age and a fulltime/parttime flag (e.g. student does their studies fulltime -> true).
+Each student has a name, age and a full-time/part-time flag (e.g. student does their studies full-time -> true).
 Create a `struct` that can contain these elements.
 
 Help:
@@ -111,7 +111,7 @@ type NTNUStudent struct {}
 ```
 
 
-### Task 3 - formatting
+### Task 3 - Formatting
 The program needs to display students nicely in the terminal.
 Change the list from task 1 to be able to store the `NTNUStudent` struct.
 Inside the loop from task 1, use the `fmt` package to display each student nicely.
@@ -120,7 +120,7 @@ Run the program to see the results.
 Hint: `fmt.Printf()`
 
 
-### Task 4 - interface
+### Task 4 - Interface
 Not all students are affiliated with `NTNU`, some might come from `NMBU`.
 The program needs an interface to work without knowing which type of student it works on.
 
@@ -138,10 +138,10 @@ type Student interface {
 ```
 
 
-### Task 5 - multiple interface implementations
+### Task 5 - Multiple interface implementations
 Create an `NMBUStudent` struct with an id (integer works fine) and courses (list of string).
 The `NMBUStudent` needs to implement the method `String()`.
 
-Modify the code from task 3, so that the list can store the `Student` interface, 
-and the loop uses the `String()` method of the students to print the info.
-Add multiple `NTNUStudent` and `NMBUStudent` to the list and run the program.
+Modify the code from Task 3, so that the list can store the `Student` interface, 
+and the loop uses the `String()` method of the students to print the student information.
+Add multiple `NTNUStudent` and `NMBUStudent` instances to the list and run the program.
