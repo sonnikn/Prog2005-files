@@ -64,7 +64,7 @@ func Exercise8() {
 		x, y = 0, 0
 		A.Printf("%s: Select Square to play 1-3, i.e: 1 3\n", player)
 		for x == 0 && y == 0 {
-			_, err := A.Scan(/* Point to x and y, Scan take console input, so it you point to x and y and provide two numbers in the console, the numbers from the console get's stored in the variables you pointed to */)
+			_, err := A.Scan(/* Point to x and y, Scan take console input, so it you point to x and y and provide two numbers in the console, the numbers from the console gets stored in the variables you pointed to */)
 			if err != nil {
 				A.Printf("Entered numbers not recognized: %v\n", err)
 				x, y = 0, 0
