@@ -11,9 +11,9 @@ const LINEBREAK = "\n"
 *
 Handler matching on fixed pattern (single element)
 */
-func DiagHandlerFixed(w http.ResponseWriter, r *http.Request) {
+func DiagHandlerSingle(w http.ResponseWriter, r *http.Request) {
 
-	output := "**Fixed pattern matched!**" + LINEBREAK + LINEBREAK
+	output := "**Single element pattern matched!**" + LINEBREAK + LINEBREAK
 
 	// Prepares return info with general request information
 	output += "Request Information:" + LINEBREAK
@@ -30,11 +30,11 @@ func DiagHandlerFixed(w http.ResponseWriter, r *http.Request) {
 
 /*
 *
-Handler matching on fixed pattern (single element)
+Handler matching on fixed pattern (single element), but only on POST requests
 */
-func DiagHandlerFixedPost(w http.ResponseWriter, r *http.Request) {
+func DiagHandlerSinglePost(w http.ResponseWriter, r *http.Request) {
 
-	output := "**Fixed pattern for POST method matched!**" + LINEBREAK + LINEBREAK
+	output := "**Single element pattern for POST method matched!**" + LINEBREAK + LINEBREAK
 
 	// Prepares return info with general request information
 	output += "Request Information:" + LINEBREAK
