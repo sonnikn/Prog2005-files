@@ -25,6 +25,7 @@ func DiagHandlerSingle(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprintf(w, "%v", output)
 	if err != nil {
 		http.Error(w, "Error when returning output", http.StatusInternalServerError)
+		return
 	}
 }
 
@@ -46,6 +47,7 @@ func DiagHandlerSinglePost(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprintf(w, "%v", output)
 	if err != nil {
 		http.Error(w, "Error when returning output", http.StatusInternalServerError)
+		return
 	}
 }
 
@@ -68,6 +70,7 @@ func DiagHandlerAdvanced(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprintf(w, "%v", output)
 	if err != nil {
 		http.Error(w, "Error when returning output", http.StatusInternalServerError)
+		return
 	}
 
 }
@@ -90,6 +93,7 @@ func DiagHandlerWildcard(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprintf(w, "%v", output)
 	if err != nil {
 		http.Error(w, "Error when returning output", http.StatusInternalServerError)
+		return
 	}
 
 }
