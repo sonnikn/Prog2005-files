@@ -13,9 +13,9 @@ import (
 const LINEBREAK = "\n"
 
 /*
-General diagnostic handler to showcases access to request content (headers, body, method, parameters, etc.)
+General example handler to showcases access to request content (headers, body, method, parameters, etc.)
 */
-func diagHandler(w http.ResponseWriter, r *http.Request) {
+func exampleHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Prepares return info with general request information
 	output := "Request Information:" + LINEBREAK
@@ -49,6 +49,7 @@ func diagHandler(w http.ResponseWriter, r *http.Request) {
 	content, err := io.ReadAll(r.Body)
 	if err != nil {
 		http.Error(w, "Error parsing request body.", http.StatusInternalServerError)
+		return
 	}
 
 	output += LINEBREAK + "Body:" + LINEBREAK
@@ -58,6 +59,7 @@ func diagHandler(w http.ResponseWriter, r *http.Request) {
 	_, err = fmt.Fprintf(w, "%v", output)
 	if err != nil {
 		http.Error(w, "Error when returning output", http.StatusInternalServerError)
+		return
 	}
 
 }
