@@ -1,7 +1,8 @@
 # 02-JSON-demo
 
 Simple module demonstrating the use of JSON structs and collections.
-Checks for externally injected port number (this is relevant for some PaaS environments, such as Heroku).
+Checks for externally injected port number via environment variable. This makes your system configurable to support
+alternative runtime environments (specifically PaaS environments, such as Heroku).
 
 Per default the server will be available under http://localhost:8080, with endpoints
  * http://localhost:8080/location (for location information)
@@ -24,8 +25,10 @@ Using Postman (or another configurable HTTP client), explore the variation of JS
   * `{"name":"Gjøvik","code":"2815","country":"Norway","location":{"lat":60.7847024,"lon":10.6891797}}`
 
 Exercises:
-- Explore JSON en-/decoding (e.g., hardening, validation)
-- Provide functionality where indicated by TODO labels
-- Modify structs to explore effects
+- Explore JSON en-/decoding
+- Review the comments to learn more about hardening and validation of the service
+- Provide or reflect on functionality where indicated by TODO labels (logging, validation)
+- Modify the service to support more complex structs
+- Add additional endpoints
   
 

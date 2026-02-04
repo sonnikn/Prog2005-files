@@ -29,12 +29,18 @@ Dedicated handler for POST requests
 */
 func handlePostRequest(w http.ResponseWriter, r *http.Request) {
 
-	// TODO: Check for content type
+	// Check that content type equals JSON! Note that per HTTP specification, the casing is arbitrary
+	// (i.e., Content-Type, content-type, CONTENT-TYPE should be treated equally)
+	if r.Header.Get("content-type") != "application/json" {
+		http.Error(w, http.StatusText(http.StatusUnsupportedMediaType)+": Only content type 'application/json' is supported.",
+			http.StatusUnsupportedMediaType)
+		return
+	}
 
 	// Instantiate decoder
 	decoder := json.NewDecoder(r.Body)
 	// Ensure parser fails on unknown fields (baseline way of detecting different structs than expected ones)
-	// Note: This does not lead to a check whether an actually provided field is empty!
+	// Note: This does not lead to a check whether an actually provided field is empty (see validation section below)!
 	decoder.DisallowUnknownFields()
 
 	// Prepare empty struct to populate
@@ -43,7 +49,8 @@ func handlePostRequest(w http.ResponseWriter, r *http.Request) {
 	// Decode location instance --> Alternative: "err := json.NewDecoder(r.Body).Decode(&location)"
 	err := decoder.Decode(&location)
 	if err != nil {
-		// Note: more often than not is this error due to client-side input, rather than server-side issues
+		// - TODO: Consider printing separate server-side error (e.g., via log package), so you can track client-caused issues on the server
+		// - Note: more often than not is this error due to client-side input, rather than server-side issues
 		http.Error(w, "Error during decoding: "+err.Error(), http.StatusBadRequest)
 		return
 	}
@@ -53,11 +60,13 @@ func handlePostRequest(w http.ResponseWriter, r *http.Request) {
 	// TODO: Write convenience function for validation
 
 	if location.Name == "" {
+		// TODO: Consider server-side logging ...
 		http.Error(w, "Invalid input: Field 'Name' is empty.", http.StatusBadRequest)
 		return
 	}
 
 	if location.Postcode == "" {
+		// TODO: Consider server-side logging ...
 		http.Error(w, "Invalid input: Field 'Postcode' not found.", http.StatusBadRequest)
 		return
 	}
@@ -66,6 +75,7 @@ func handlePostRequest(w http.ResponseWriter, r *http.Request) {
 
 	emptyCoords := Coordinates{}
 	if location.Geolocation == emptyCoords {
+		// TODO: Consider server-side logging ...
 		http.Error(w, "Invalid input: Field 'Geolocation' not found.", http.StatusBadRequest)
 		return
 	}
@@ -86,8 +96,6 @@ func handlePostRequest(w http.ResponseWriter, r *http.Request) {
 
 	// TODO: Handle content (e.g., writing to DB, process, etc.)
 
-	// Return status code (good practice)
-	http.Error(w, "OK", http.StatusOK)
 }
 
 /*
@@ -113,6 +121,7 @@ func handleGetRequest(w http.ResponseWriter, r *http.Request) {
 	// Encode specific content --> Alternative: "err := json.NewEncoder(w).Encode(location)"
 	err := encoder.Encode(location)
 	if err != nil {
+		// TODO: Consider server-side logging
 		http.Error(w, "Error during encoding: "+err.Error(), http.StatusInternalServerError)
 		return
 	}

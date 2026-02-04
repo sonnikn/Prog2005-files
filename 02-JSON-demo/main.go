@@ -16,13 +16,16 @@ func main() {
 		port = "8080"
 	}
 
-	// Set up handler endpoints
-	http.HandleFunc(handler.DEFAULT_PATH, handler.EmptyHandler)
-	http.HandleFunc(handler.LOCATION_PATH, handler.LocationHandler)
-	http.HandleFunc(handler.COLLECTION_PATH, handler.CollectionHandler)
+	// Instantiate new router
+	router := http.NewServeMux()
+
+	// Set up and attach handler endpoints to router
+	router.HandleFunc(handler.DEFAULT_PATH, handler.EmptyHandler)
+	router.HandleFunc(handler.LOCATION_PATH, handler.LocationHandler)
+	router.HandleFunc(handler.COLLECTION_PATH, handler.MapHandler)
 
 	// Start server
 	log.Println("Starting server on port " + port + " ...")
-	log.Fatal(http.ListenAndServe(":"+port, nil))
+	log.Fatal(http.ListenAndServe(":"+port, router))
 
 }
