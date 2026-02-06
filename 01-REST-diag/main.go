@@ -12,7 +12,7 @@ func main() {
 	// Extract PORT variable from the OS environment variables
 	port := os.Getenv("PORT")
 
-	// Override port with default port if not provided (e.g. local deployment)
+	// Override port with default port if not provided (e.g., local deployment)
 	if port == "" {
 		log.Println("$PORT has not been set. Default: 8080")
 		port = "8080"
