@@ -78,6 +78,7 @@ func explicitClientGET() {
 	if errMarshal != nil {
 		panic(errMarshal)
 	}
+	
 	fmt.Println("Response (pretty-printed) of explicit GET request:", string(out))
 }
 
