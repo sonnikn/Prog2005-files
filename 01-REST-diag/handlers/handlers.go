@@ -7,6 +7,7 @@ import (
 	"strings"
 )
 
+// Constant just for convenience
 const LINEBREAK = "\n"
 
 /*
