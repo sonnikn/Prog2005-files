@@ -1,8 +1,8 @@
 # 01-REST-diag
 
-Simple module demonstrating the use of a WebServer and the extraction of HTTP request information.
+Simple module demonstrating the use of Go's HTTP server, including handlers and the extraction of HTTP request information, and specifically path elements.
 
-Note that this requires Go version 1.22 or higher. Otherwise, the path pattern matching aspects won't work (only fixed endpoints).
+Note that the extraction of path elements requires Go version 1.22 or higher. Otherwise, the path pattern matching aspects won't work (only fixed endpoints).
 
 ## Deploying the demo
 
@@ -29,4 +29,4 @@ Try the first example with the method POST (as opposed to GET) and observe the r
 
 Details about the routing patterns can be found here: https://go.dev/blog/routing-enhancements
 
-Also review the http package documentation.
+Also review the [http package documentation](https://pkg.go.dev/net/http).
