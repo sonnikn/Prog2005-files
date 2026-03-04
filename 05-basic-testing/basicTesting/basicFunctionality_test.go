@@ -5,7 +5,7 @@ import (
 )
 
 /*
-This file shows basic unit testing features of Go.
+This file shows basic unit testing features of Go, but with the assert package instead of built-in testing primitives.
 Please read the comments to get a sense of the functionality.
 */
 
@@ -43,7 +43,7 @@ func TestAddWithFatal(t *testing.T) {
 
 /*
 Showcases how subtests can be embedded in test function using t.Run().
-Generally not needed in our context.
+Probably rare use case in the context of our work.
 */
 func TestAddSubtests(t *testing.T) {
 	t.Run("PositiveNumbers", func(t *testing.T) {

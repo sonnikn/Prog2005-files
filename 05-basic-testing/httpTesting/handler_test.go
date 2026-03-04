@@ -12,15 +12,21 @@ import (
 Tests handler by actually deploying a temporary test server allowing for
 network interaction (engages network stack).
 
-Note: This is the recommended way of http testing!
+Note: This is the recommended way of http testing if you have a NIC!
 */
 func TestUsingNewServer(t *testing.T) {
-	ts := httptest.NewServer(http.HandlerFunc(helloHandler)) // Creates an actual test server
+
+	// Set up router
+	router := http.NewServeMux()
+	router.HandleFunc("/path/{parameter1}", helloHandler)
+
+	// ... and launch server
+	ts := httptest.NewServer(router) // Creates an actual test server
 	defer ts.Close()
 
 	t.Log("Server URL: ", ts.URL) // just to show that there is an actual server running (using the log feature)
 
-	resp, err := http.Get(ts.URL) // Make actual HTTP request via NIC
+	resp, err := http.Get(ts.URL + "/path/subpath") // Make actual HTTP request via NIC
 	if err != nil {
 		t.Fatalf("Failed to make GET request: %v", err)
 	}
@@ -31,27 +37,49 @@ func TestUsingNewServer(t *testing.T) {
 		t.Fatalf("Failed to read response body: %v", err)
 	}
 
-	expected := `{"message": "Hello, World!"}`
-	if string(body) != expected {
-		t.Errorf("Expected '%s' but got '%s'", expected, body)
+	// Now perform the checks you want ...
+
+	// e.g., Status code
+	expectedStatusCode := http.StatusOK
+	if resp.StatusCode != expectedStatusCode {
+		t.Errorf("Expected status code %d but got %d", expectedStatusCode, resp.StatusCode)
+	}
+
+	// e.g., Content-Type
+	expectedContentType := "application/json"
+	if resp.Header.Get("Content-Type") != expectedContentType {
+		t.Errorf("Expected Content-Type '%s' but got '%s'", expectedContentType, resp.Header.Get("Content-Type"))
+	}
+
+	// e.g., Content
+	expectedContent := `{"message": "Hello, World!"}`
+	if string(body) != expectedContent {
+		t.Errorf("Expected '%s' but got '%s'", expectedContent, body)
 	}
 }
 
 /*
 Tests the http handler by using direct invocation (does not involve network stack).
-As an additional limitation, it does not allow for advanced URL path checks.
 */
 func TestUsingRecorder(t *testing.T) {
-	req := httptest.NewRequest(http.MethodGet, "http://example.com", nil)
+
+	// Set up router
+	router := http.NewServeMux()
+	router.HandleFunc("/path/{parameter1}", helloHandler)
+	// ... but never actually launch it (no network)
+
+	req := httptest.NewRequest(http.MethodGet, "http://example.com/path/subpath", nil)
 	w := httptest.NewRecorder() // Recorder captures response
 
-	helloHandler(w, req) // Directly call the handler; no network involvement
+	router.ServeHTTP(w, req) // Directly call the handler; no network involvement
 
 	resp := w.Result() // Get the result
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		t.Fatalf("Failed to read response body: %v", err)
 	}
+
+	// omitting the other checks from above ...
 
 	expected := `{"message": "Hello, World!"}`
 	if string(body) != expected {
