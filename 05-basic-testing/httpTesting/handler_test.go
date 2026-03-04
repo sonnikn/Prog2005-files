@@ -32,6 +32,7 @@ func TestUsingNewServer(t *testing.T) {
 	}
 	defer resp.Body.Close()
 
+	// Check the response
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		t.Fatalf("Failed to read response body: %v", err)
@@ -44,18 +45,23 @@ func TestUsingNewServer(t *testing.T) {
 	if resp.StatusCode != expectedStatusCode {
 		t.Errorf("Expected status code %d but got %d", expectedStatusCode, resp.StatusCode)
 	}
+	t.Log("Response status code test passed (", resp.StatusCode, ")")
 
 	// e.g., Content-Type
 	expectedContentType := "application/json"
 	if resp.Header.Get("Content-Type") != expectedContentType {
 		t.Errorf("Expected Content-Type '%s' but got '%s'", expectedContentType, resp.Header.Get("Content-Type"))
 	}
+	t.Log("Response content type test passed (", resp.Header.Get("Content-Type"), ")")
 
 	// e.g., Content
 	expectedContent := `{"message": "Hello, World!"}`
 	if string(body) != expectedContent {
 		t.Errorf("Expected '%s' but got '%s'", expectedContent, body)
 	}
+	t.Log("Response content test passed (", string(body), ")")
+
+	// Tear down the test server --> handled by defer
 }
 
 /*

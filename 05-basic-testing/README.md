@@ -31,6 +31,6 @@ These commands run tests in the `basicTesting` and `httpTesting` packages, with 
 
 - Add more tests to the `basicTesting` package.
 - Expands the tests in the `httpTesting` package to cover more http features (e.g., headers, status codes, methods, etc.) and the unused handler.
-- Rewrite the tests in `httpTesting` to use the `assert` and/or `require` package.
+- Rewrite the tests in `httpTesting` to use the `assert` and/or `require` package comprehensively.
 - Add testing to your own assignment. 
 
