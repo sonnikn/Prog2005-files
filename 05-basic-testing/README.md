@@ -21,7 +21,7 @@ These commands run tests in the `basicTesting` and `httpTesting` packages, with 
 - Review the code to understand operation, specifically the principles of the `testing` package and the `go test` command. 
 - Understand the mechanics of the `httptest` package. Note the differences between the recorder-based and client-based 
   http testing approaches.
-- Think about use cases for the assert and require packages.
+- Think about use cases for the `assert` and `require` packages (Note: both are third-party packages).
 
 - Check the test coverage report by running `go test -cover ./...` for in `httptesting` folder (or fix the failing test in basic tests first).
 - In the same folder, check the test coverage *by function* by running `go test cover -func=coverage`.
