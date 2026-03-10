@@ -25,10 +25,13 @@ func main() {
 
 	addr := ":" + port
 
-	http.HandleFunc("/"+structs.Path+"/{id}", handlers.HandleMessage)
-	http.HandleFunc("/"+structs.Path+"/", handlers.HandleMessage) // For POST without ID; the first one did not catch on that one
+	router := http.NewServeMux()
+
+	router.HandleFunc("/"+structs.Path+"/{id}", handlers.HandleMessage)
+	router.HandleFunc("/"+structs.Path, handlers.HandleMessage)
+	router.HandleFunc("/"+structs.Path+"/", handlers.HandleMessage) // For POST without ID; the first one did not catch on that one
 	log.Printf("Firestore REST service listening on port %s with URL path /%s/ ...\n", addr, structs.Path)
-	if errSrv := http.ListenAndServe(addr, nil); errSrv != nil {
+	if errSrv := http.ListenAndServe(addr, router); errSrv != nil {
 		panic(errSrv)
 	}
 }

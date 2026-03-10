@@ -6,11 +6,12 @@ import (
 	"firestore-demo-modularized/internal"
 	"firestore-demo-modularized/structs"
 	"fmt"
-	"google.golang.org/api/iterator"
 	"io"
 	"log"
 	"net/http"
 	"time"
+
+	"google.golang.org/api/iterator"
 )
 
 // Message counter to produce some variation in content

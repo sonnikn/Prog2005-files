@@ -27,7 +27,7 @@ Note the importance to close client connections following their use (as shown in
 * Open the firestore-client code example, and run the main file to explore the interaction with the server based on the provided GET and POST request methods.
 * Alternatively, can invoke this server with any REST client (e.g., Postman) in the usual way.
 
-To test it, use a POST request with the following payload (body):
+To test it, send a POST request to the ``/messages`` endpoint with the following payload (body):
 
 ```
 {"name": "Jon", 
