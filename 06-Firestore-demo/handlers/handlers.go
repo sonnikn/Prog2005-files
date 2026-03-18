@@ -3,286 +3,165 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
-	"firestore-demo-modularized/internal"
 	"firestore-demo-modularized/structs"
-	"fmt"
-	"io"
 	"log"
 	"net/http"
+	"sync/atomic"
 	"time"
 
+	"cloud.google.com/go/firestore"
 	"google.golang.org/api/iterator"
 )
 
-// Message counter to produce some variation in content
-var ct = 0
-
-/*
-Reads a string from the body in plain-text and sends it to Firestore to be registered as a document.
-*/
-func addDocument(w http.ResponseWriter, r *http.Request) {
-
-	log.Println("Received " + r.Method + " request.")
-
-	// very generic way of reading body; should be customized to specific use case
-	content, err := io.ReadAll(r.Body)
-	if err != nil {
-		log.Println("Reading payload from body failed.")
-		http.Error(w, "Reading payload failed.", http.StatusInternalServerError)
-		return
-	}
-	log.Println("Received request to add document for content ", string(content))
-	if len(string(content)) == 0 {
-		log.Println("Content appears to be empty.")
-		http.Error(w, "Your payload (to be stored as document) appears to be empty. Ensure to terminate URI with /.", http.StatusBadRequest)
-		return
-	} else {
-		// Add element in embedded structure.
-		// Note: this structure is defined by the client, not the server!; it exemplifies the use of a complex structure
-		// and illustrates how you can use Firestore features such as Firestore timestamps.
-		s := structs.Student{}
-		err := json.Unmarshal(content, &s)
-		if err != nil {
-			log.Println("Error unmarshalling payload.")
-			http.Error(w, "Error unmarshalling payload.", http.StatusInternalServerError)
-			return
-		}
-		// Update timestamp
-		s.Created = time.Now()
-		// Counter for this particular entry
-		s.Ct = ct
-
-		// Get Firebase client
-		client, err := internal.GetFirebaseClient()
-		if err != nil {
-			log.Println("Error getting Firebase client: " + err.Error())
-			http.Error(w, "Error establishing database connection.", http.StatusInternalServerError)
-			return
-		}
-		// Ensure Firebase client is properly closed
-		defer func() {
-			errClose := client.Close()
-			if errClose != nil {
-				log.Fatal("Closing of the Firebase client failed. Error:", errClose)
-			}
-		}()
-
-		// Add entry to database
-		id, _, err2 := client.Collection(structs.CollectionName).Add(internal.GetFirebaseContext(), s)
-
-		/* Alternatively, you can directly encode data structures:
-		Example:
-			id, _, err2 := client.Collection(collection).Add(ctx, map[string]interface{}{
-					"content": string(content),           // this is self-defined and embeds the content passed by the client
-					"ct":      ct,                        // a self-defined counter (as an example for an additional field if useful)
-					"time":    firestore.ServerTimestamp, // exemplifying Firestore features
-				})
-		*/
-
-		ct++
-		if err2 != nil {
-			// Error handling
-			log.Println("Error when adding document " + string(content) + ", Error: " + err2.Error())
-			http.Error(w, "Error when adding document "+string(content)+", Error: "+err2.Error(), http.StatusBadRequest)
-			return
-		} else {
-			// Returns document ID in body
-			log.Println("Document added to collection. Identifier of returned document: " + id.ID)
-			http.Error(w, id.ID, http.StatusCreated)
-			return
-		}
-	}
+// Handler holds shared dependencies
+type Handler struct {
+	Client *firestore.Client
 }
 
-func getDocument(w http.ResponseWriter, r *http.Request) {
+// atomic counter (safe for concurrent use)
+var ct atomic.Int64
 
-	log.Println("Received " + r.Method + " request.")
+// ----------- POST /messages -----------
+func (h *Handler) addDocument(w http.ResponseWriter, r *http.Request) {
+	defer r.Body.Close()
 
-	messageId := r.PathValue("id")
+	log.Printf("Received %s request", r.Method)
 
-	if messageId == "" {
-		log.Println("Returning all students.")
+	var s structs.Student
+	if err := json.NewDecoder(r.Body).Decode(&s); err != nil {
+		http.Error(w, "Invalid JSON payload", http.StatusBadRequest)
+		return
+	}
 
-		// Get Firebase client
-		client, err := internal.GetFirebaseClient()
-		if err != nil {
-			log.Println("Error getting Firebase client: " + err.Error())
-			http.Error(w, "Error establishing database connection.", http.StatusInternalServerError)
-			return
-		}
-		// Ensure Firebase client is properly closed
-		defer func() {
-			errClose := client.Close()
-			if errClose != nil {
-				log.Fatal("Closing of the Firebase client failed. Error:", errClose)
-			}
-		}()
+	// basic validation (adjust as needed)
+	if s.Name == "" {
+		http.Error(w, "Missing required field: name", http.StatusBadRequest)
+		return
+	}
 
-		// Retrieve iterator over DB collection
-		iter := client.Collection(structs.CollectionName).Documents(internal.GetFirebaseContext())
+	s.Created = time.Now()
+	s.Ct = int(ct.Add(1))
+
+	ctx := r.Context()
+
+	ref, _, err := h.Client.Collection(structs.CollectionName).Add(ctx, s)
+	if err != nil {
+		log.Printf("Failed to add document: %v", err)
+		http.Error(w, "Failed to store document", http.StatusInternalServerError)
+		return
+	}
+
+	log.Printf("Document created with ID: %s", ref.ID)
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+
+	_ = json.NewEncoder(w).Encode(map[string]string{
+		"id": ref.ID,
+	})
+}
+
+// ----------- GET /messages or /messages/{id} -----------
+func (h *Handler) getDocument(w http.ResponseWriter, r *http.Request) {
+	log.Printf("Received %s request", r.Method)
+
+	id := r.PathValue("id")
+	ctx := r.Context()
+
+	w.Header().Set("Content-Type", "application/json")
+
+	// ----------- GET ALL -----------
+	if id == "" {
+		iter := h.Client.Collection(structs.CollectionName).Documents(ctx)
+		defer iter.Stop()
+
+		var results []map[string]interface{}
 
 		for {
 			doc, err := iter.Next()
 			if errors.Is(err, iterator.Done) {
 				break
 			}
-
 			if err != nil {
-				log.Println("Error iterating document. Error: " + err.Error())
-				http.Error(w, "Error accessing data.", http.StatusInternalServerError)
+				log.Printf("Error iterating documents: %v", err)
+				http.Error(w, "Error retrieving data", http.StatusInternalServerError)
 				return
 			}
 
-			rawContent := doc.Data()
-			s, err := json.Marshal(rawContent)
-			if err != nil {
-				log.Println("Error marshalling payload. Error: " + err.Error())
-				http.Error(w, "Error marshalling payload.", http.StatusInternalServerError)
-				return
-			}
-			_, err = fmt.Fprintln(w, string(s))
-			if err != nil {
-				log.Println("Error sending payload to client. Error: " + err.Error())
-				http.Error(w, "Error sending payload to client.", http.StatusInternalServerError)
-				return
-			}
+			results = append(results, doc.Data())
 		}
 
-	} else {
-		log.Println("Returning specific student.")
-
-		// Get Firebase client
-		client, err := internal.GetFirebaseClient()
-		if err != nil {
-			log.Println("Error getting Firebase client: " + err.Error())
-			http.Error(w, "Error establishing database connection.", http.StatusInternalServerError)
-			return
-		}
-		// Ensure Firebase client is properly closed
-		defer func() {
-			errClose := client.Close()
-			if errClose != nil {
-				log.Fatal("Closing of the Firebase client failed. Error:", errClose)
-			}
-		}()
-
-		res := client.Collection(structs.CollectionName).Doc(messageId)
-
-		doc, err := res.Get(internal.GetFirebaseContext())
-		if err != nil {
-			log.Println("Error getting document from database. Error: " + err.Error())
-			http.Error(w, "Error getting document from database.", http.StatusInternalServerError)
-			return
-		}
-
-		rawContent := doc.Data()
-		s, err := json.Marshal(rawContent)
-		if err != nil {
-			log.Println("Error marshalling payload. Error: " + err.Error())
-			http.Error(w, "Error marshalling payload.", http.StatusInternalServerError)
-			return
-		}
-
-		_, err1 := fmt.Fprintln(w, string(s))
-		if err1 != nil {
-			log.Println("Error sending payload to client. Error: " + err1.Error())
-			http.Error(w, "Error sending payload to client.", http.StatusInternalServerError)
-			return
-		}
+		_ = json.NewEncoder(w).Encode(results)
+		return
 	}
 
+	// ----------- GET ONE -----------
+	doc, err := h.Client.Collection(structs.CollectionName).Doc(id).Get(ctx)
+	if err != nil {
+		log.Printf("Error retrieving document %s: %v", id, err)
+		http.Error(w, "Document not found", http.StatusNotFound)
+		return
+	}
+
+	_ = json.NewEncoder(w).Encode(doc.Data())
 }
 
-/*
-Deletes student from Firestore DB. Variably supports deletion of all student or specific one, with unique
-identifier provided as part of path.
-*/
-func deleteDocument(w http.ResponseWriter, r *http.Request) {
-	log.Println("Received " + r.Method + " request.")
+// ----------- DELETE /messages or /messages/{id} -----------
+func (h *Handler) deleteDocument(w http.ResponseWriter, r *http.Request) {
+	log.Printf("Received %s request", r.Method)
 
-	messageId := r.PathValue("id")
+	id := r.PathValue("id")
+	ctx := r.Context()
 
-	if messageId == "" {
-		log.Println("Deleting all students.")
-
-		// Get Firebase client
-		client, err := internal.GetFirebaseClient()
-		if err != nil {
-			log.Println("Error getting Firebase client: " + err.Error())
-			http.Error(w, "Error establishing database connection.", http.StatusInternalServerError)
-			return
-		}
-		// Ensure Firebase client is properly closed
-		defer func() {
-			errClose := client.Close()
-			if errClose != nil {
-				log.Fatal("Closing of the Firebase client failed. Error:", errClose)
-			}
-		}()
-
-		it := client.Collection(structs.CollectionName).Documents(internal.GetFirebaseContext())
+	// ----------- DELETE ALL -----------
+	if id == "" {
+		iter := h.Client.Collection(structs.CollectionName).Documents(ctx)
+		defer iter.Stop()
 
 		for {
-			doc, err := it.Next()
+			doc, err := iter.Next()
 			if errors.Is(err, iterator.Done) {
 				break
 			}
-
-			log.Println("Deleting document ", doc.Data())
-
-			_, err2 := doc.Ref.Delete(internal.GetFirebaseContext())
-			if err2 != nil {
-				log.Println("Error deleting document from database. Error: " + err.Error())
-				http.Error(w, "Error deleting document from database.", http.StatusInternalServerError)
+			if err != nil {
+				log.Printf("Error iterating documents: %v", err)
+				http.Error(w, "Error deleting documents", http.StatusInternalServerError)
 				return
 			}
 
-		}
-
-	} else {
-		log.Println("Deleting specific student: " + messageId)
-
-		// Get Firebase client
-		client, err := internal.GetFirebaseClient()
-		if err != nil {
-			log.Println("Error getting Firebase client: " + err.Error())
-			http.Error(w, "Error establishing database connection.", http.StatusInternalServerError)
-			return
-		}
-		// Ensure Firebase client is properly closed
-		defer func() {
-			errClose := client.Close()
-			if errClose != nil {
-				log.Fatal("Closing of the Firebase client failed. Error:", errClose)
+			if _, err := doc.Ref.Delete(ctx); err != nil {
+				log.Printf("Error deleting document: %v", err)
+				http.Error(w, "Error deleting document", http.StatusInternalServerError)
+				return
 			}
-		}()
-		_, err2 := client.Collection(structs.CollectionName).Doc(messageId).Delete(internal.GetFirebaseContext())
-		if err2 != nil {
-			log.Println("Error deleting document from database. Error: " + err2.Error())
-			http.Error(w, "Error deleting document from database.", http.StatusInternalServerError)
-			return
 		}
 
-		log.Println("Deleted student " + messageId)
-		http.Error(w, "Deleted student.", http.StatusNoContent)
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
+
+	// ----------- DELETE ONE -----------
+	_, err := h.Client.Collection(structs.CollectionName).Doc(id).Delete(ctx)
+	if err != nil {
+		log.Printf("Error deleting document %s: %v", id, err)
+		http.Error(w, "Error deleting document", http.StatusInternalServerError)
+		return
+	}
+
+	log.Printf("Deleted document %s", id)
+	w.WriteHeader(http.StatusNoContent)
 }
 
-/*
-Handler for all message-related operations
-*/
-func HandleMessage(w http.ResponseWriter, r *http.Request) {
+// ----------- MAIN HANDLER ENTRY -----------
+func (h *Handler) HandleMessage(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodPost:
-		addDocument(w, r)
+		h.addDocument(w, r)
 	case http.MethodGet:
-		getDocument(w, r)
+		h.getDocument(w, r)
 	case http.MethodDelete:
-		deleteDocument(w, r)
+		h.deleteDocument(w, r)
 	default:
-		log.Println("Unsupported request method " + r.Method)
-		http.Error(w, "Unsupported request method "+r.Method, http.StatusMethodNotAllowed)
-		return
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}
 }

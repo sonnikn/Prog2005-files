@@ -1,10 +1,10 @@
-# Firestore Demo (modularized)
+# Firestore Demo
 
 Example of Firestore application highlighting the practical use of addition and retrieval of information.
 
 This version features centralized DB connection management to ensure atomic connections for each interaction with the DB. 
 Please see GetFirebaseClient() in firebaseInit.go and its use in the corresponding handlers for details about its use.
-Note the importance to close client connections following their use (as shown in handlers).
+It further introduces dependency injection to allow for central instantiation, as well as mocking of the DB client.
 
 ## Running demo
 
@@ -50,5 +50,5 @@ Example: If the returned ID is `28o0yskACl4ALmW7auNI`, you can send a GET reques
 * Modify the client main file to selectively GET or POST information. Observe the handling and interaction with Firestore on the server side (Firestore-demo). Inject the retrieved ID into the client to retrieve specific information (or alternatively all information).
 * Modify the client main file to post and retrieve different data structures (e.g., primitive, struct, collection).
 * Use a generic REST client to invoke the server as described above.
-* Implement DELETE functionality, as well as potentially PUT or PATCH features.
+* Implement PUT or PATCH features.
 
